@@ -4,7 +4,7 @@ Spring Boot backend for FoodBridge.
 
 ## Prerequisites
 
-- Java 17 or 21
+- Java 25
 - Maven 3.9+
 - Docker or Docker Desktop for MySQL/Testcontainers
 
