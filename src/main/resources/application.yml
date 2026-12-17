@@ -11,6 +11,20 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-hours: ${JWT_EXPIRATION_HOURS:24}
+  workflow:
+    hold-window-hours: ${HOLD_WINDOW_HOURS:24}
+    verification-window-hours: ${VERIFICATION_WINDOW_HOURS:48}
+  storage:
+    evidence-dir: ${EVIDENCE_STORAGE_DIR:./data/evidence}
 
 management:
   endpoints:
