@@ -9,24 +9,56 @@ import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.foodbridge.common.exception.ApiException;
+
 @RestControllerAdvice
 public class ProblemDetailControllerAdvice {
+    private static final Logger log = LoggerFactory.getLogger(ProblemDetailControllerAdvice.class);
+
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<ProblemDetail> handleApiException(ApiException ex, HttpServletRequest request) {
+        ProblemDetail problem = base(ex.getStatus(), ex.getStatus().getReasonPhrase(), ex.getMessage(), request);
+        problem.setProperty("code", ex.getCode());
+        return ResponseEntity.status(ex.getStatus()).body(problem);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ProblemDetail> handleAccessDenied(AccessDeniedException ex, HttpServletRequest request) {
+        ProblemDetail problem = base(HttpStatus.FORBIDDEN, "Forbidden",
+            "You do not have permission to perform this action", request);
+        problem.setProperty("code", "FORBIDDEN");
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(problem);
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ProblemDetail> handleConflict(OptimisticLockingFailureException ex,
+                                                        HttpServletRequest request) {
+        ProblemDetail problem = base(HttpStatus.CONFLICT, "Conflict",
+            "The resource was modified concurrently. Please retry.", request);
+        problem.setProperty("code", "CONCURRENT_MODIFICATION");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ProblemDetail> handleValidation(MethodArgumentNotValidException exception,
+    public ResponseEntity<ProblemDetail> handleValidation(MethodArgumentNotValidException ex,
                                                           HttpServletRequest request) {
         ProblemDetail problem = base(HttpStatus.BAD_REQUEST, "Validation failed",
             "Request validation failed", request);
         problem.setProperty("code", "VALIDATION_ERROR");
-        problem.setProperty("errors", exception.getBindingResult().getFieldErrors().stream()
+        problem.setProperty("errors", ex.getBindingResult().getFieldErrors().stream()
             .map(error -> {
                 Map<String, String> item = new LinkedHashMap<>();
                 item.put("field", error.getField());
@@ -38,29 +70,29 @@ public class ProblemDetailControllerAdvice {
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<ProblemDetail> handleConstraintViolation(ConstraintViolationException exception,
+    public ResponseEntity<ProblemDetail> handleConstraintViolation(ConstraintViolationException ex,
                                                                    HttpServletRequest request) {
         ProblemDetail problem = base(HttpStatus.BAD_REQUEST, "Validation failed",
             "Request validation failed", request);
         problem.setProperty("code", "VALIDATION_ERROR");
-        problem.setProperty("errors", exception.getConstraintViolations().stream()
+        problem.setProperty("errors", ex.getConstraintViolations().stream()
             .map(v -> Map.of("field", v.getPropertyPath().toString(), "message", v.getMessage()))
             .toList());
         return ResponseEntity.badRequest().body(problem);
     }
 
     @ExceptionHandler(ResponseStatusException.class)
-    public ResponseEntity<ProblemDetail> handleStatus(ResponseStatusException exception,
+    public ResponseEntity<ProblemDetail> handleStatus(ResponseStatusException ex,
                                                       HttpServletRequest request) {
-        HttpStatus status = HttpStatus.valueOf(exception.getStatusCode().value());
-        ProblemDetail problem = base(status, status.getReasonPhrase(), exception.getReason(), request);
+        HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
+        ProblemDetail problem = base(status, status.getReasonPhrase(), ex.getReason(), request);
         problem.setProperty("code", "HTTP_" + status.value());
         return ResponseEntity.status(status).body(problem);
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ProblemDetail> handleUnexpected(Exception exception,
-                                                          HttpServletRequest request) {
+    public ResponseEntity<ProblemDetail> handleUnexpected(Exception ex, HttpServletRequest request) {
+        log.error("Unhandled exception at {}", request.getRequestURI(), ex);
         ProblemDetail problem = base(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error",
             "An unexpected error occurred", request);
         problem.setProperty("code", "INTERNAL_ERROR");
