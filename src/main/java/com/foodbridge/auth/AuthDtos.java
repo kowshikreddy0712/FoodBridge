@@ -1,11 +1,12 @@
 package com.foodbridge.auth;
 
-import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.Set;
-import jakarta.validation.constraints.*;
-import com.foodbridge.listing.FoodUnit;
-import com.foodbridge.listing.AllergenStatus;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 import com.foodbridge.organization.VerificationStatus;
 
 public class AuthDtos {
