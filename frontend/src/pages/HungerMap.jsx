@@ -84,7 +84,7 @@ export default function HungerMap() {
         return response.data.find(district => district.district === current.district) || null;
       });
     } catch (error) {
-      setLoadError(error.response?.data?.detail || 'The Andhra Pradesh food-access map could not be loaded. Please try again.');
+      setLoadError(error.response?.data?.message || 'The Andhra Pradesh food-access map could not be loaded. Please try again.');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -117,7 +117,7 @@ export default function HungerMap() {
       setFormSuccess('Today’s food requirement was reported. The district map has been updated.');
       await loadDistricts(true);
     } catch (error) {
-      setFormError(error.response?.data?.detail || 'Your daily requirement could not be submitted. Please try again.');
+      setFormError(error.response?.data?.message || 'Your daily requirement could not be submitted. Please try again.');
     } finally {
       setSubmitting(false);
     }

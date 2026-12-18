@@ -7,9 +7,11 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const envPath = path.join(root, '..', '.env');
 const envContents = [
   `JWT_SECRET=${randomBytes(48).toString('base64url')}`,
+  'JWT_EXPIRY_MINUTES=60',
   'MYSQL_DATABASE=foodbridge',
   'MYSQL_USER=foodbridge',
   'MYSQL_PASSWORD=foodbridge',
+  'DB_PASSWORD=foodbridge',
   'MYSQL_ROOT_PASSWORD=root',
   'MYSQL_PORT=3307',
   '',

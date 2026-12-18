@@ -27,7 +27,7 @@ test('rejected sign-in remains on the login page and returns the server error', 
     error.config = config;
     error.response = {
       status: 401,
-      data: { detail: 'Invalid email or password' },
+      data: { message: 'Invalid email or password' },
       config,
     };
     throw error;
@@ -35,7 +35,7 @@ test('rejected sign-in remains on the login page and returns the server error', 
 
   await assert.rejects(
     api.post('/auth/login', { email: 'person@example.org', password: 'wrong-password' }),
-    (error) => error.response.data.detail === 'Invalid email or password',
+    (error) => error.response.data.message === 'Invalid email or password',
   );
   assert.deepEqual(redirects, []);
   assert.equal(localStorage.removed, false);
@@ -54,4 +54,25 @@ test('expired protected requests clear auth and route back to sign-in', async ()
   await assert.rejects(api.get('/listings'));
   assert.equal(localStorage.removed, true);
   assert.deepEqual(redirects, ['/login']);
+});
+
+test('problem details are exposed as the API error message', async () => {
+  api.defaults.adapter = async (config) => {
+    const error = new Error('Request failed with status code 503');
+    error.config = config;
+    error.response = {
+      status: 503,
+      data: {
+        title: 'FoodBridge API unavailable',
+        detail: 'Start the backend and confirm the database and JWT_SECRET in the root .env file.',
+      },
+      config,
+    };
+    throw error;
+  };
+
+  await assert.rejects(
+    api.get('/listings'),
+    (error) => error.response.data.message === error.response.data.detail,
+  );
 });

@@ -27,7 +27,7 @@ export default function VerificationPortal() {
       });
       setSuccessMsg('Handover successfully verified and recorded in audited impact metrics!');
     } catch (err) {
-      setErrorMsg(err.response?.data?.detail || 'Verification failed. Please check OTP code and quantities.');
+      setErrorMsg(err.response?.data?.message || 'Verification failed. Please check OTP code and quantities.');
     }
   };
 

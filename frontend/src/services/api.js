@@ -19,6 +19,9 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (error.response?.data?.detail && !error.response.data.message) {
+      error.response.data.message = error.response.data.detail;
+    }
     if (error.response?.status === 401 && !isPublicAuthRequest(error)) {
       localStorage.removeItem('foodbridge_token');
       if (shouldRedirectToLogin(error, window.location.pathname)) window.location.assign('/login');

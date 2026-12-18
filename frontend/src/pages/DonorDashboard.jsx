@@ -49,7 +49,7 @@ export default function DonorDashboard() {
       setShowModal(false);
       fetchListings();
     } catch (err) {
-      alert(err.response?.data?.detail || 'Failed to create listing');
+      alert(err.response?.data?.message || 'Failed to create listing');
     }
   };
 

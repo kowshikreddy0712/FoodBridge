@@ -36,7 +36,7 @@ export default function Register() {
       const user = await register({ ...formData, email: formData.email.trim() });
       navigate(getRoleHome(user.role), { replace: true });
     } catch (err) {
-      setError(err.response?.data?.detail || err.message || 'Registration failed');
+      setError(err.response?.data?.message || err.message || 'Registration failed');
     } finally {
       setLoading(false);
     }

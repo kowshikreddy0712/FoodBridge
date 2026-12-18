@@ -38,7 +38,7 @@ export default function RecipientDiscovery() {
       setRequestedQty('');
       fetchListings();
     } catch (err) {
-      alert(err.response?.data?.detail || 'Failed to reserve listing');
+      alert(err.response?.data?.message || 'Failed to reserve listing');
     }
   };
 
@@ -59,26 +59,33 @@ export default function RecipientDiscovery() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {listings.map(l => (
             <div key={l.id} className="glass-card rounded-2xl border border-slate-700/50 overflow-hidden flex flex-col justify-between shadow-xl hover:border-emerald-500/40 transition">
-              <div className="p-6">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-lg font-bold text-white">{l.title}</h3>
-                  <span className="bg-emerald-500/20 text-emerald-300 text-xs px-3 py-1 rounded-full font-bold border border-emerald-500/30">
+              <div>
+                <div className="h-48 w-full overflow-hidden bg-slate-900 relative">
+                  <img
+                    src={l.imageUrl || "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"}
+                    alt={l.title}
+                    className="w-full h-full object-cover hover:scale-105 transition duration-500"
+                  />
+                  <div className="absolute top-3 right-3 bg-slate-950/80 backdrop-blur-md text-emerald-300 text-xs px-3 py-1 rounded-full font-bold border border-emerald-500/30">
                     {l.category}
-                  </span>
+                  </div>
                 </div>
-                <p className="text-sm text-slate-400 mb-6">{l.storageNotes || 'Fresh surplus prepared for redistribution.'}</p>
-                <div className="space-y-2.5 text-sm text-slate-300">
-                  <div className="flex items-center space-x-2.5">
-                    <Package className="h-4 w-4 text-emerald-400" />
-                    <span>Available: <strong className="text-white">{l.quantity - l.reservedQty} {l.unit}</strong></span>
-                  </div>
-                  <div className="flex items-center space-x-2.5">
-                    <MapPin className="h-4 w-4 text-emerald-400" />
-                    <span>Region: {l.pickupArea || 'Andhra Pradesh'}</span>
-                  </div>
-                  <div className="flex items-center space-x-2.5">
-                    <Calendar className="h-4 w-4 text-amber-400" />
-                    <span>Deadline: {new Date(l.expiryAt).toLocaleString()}</span>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-white mb-2">{l.title}</h3>
+                  <p className="text-sm text-slate-400 mb-6 line-clamp-2">{l.storageNotes || 'Fresh surplus prepared for redistribution.'}</p>
+                  <div className="space-y-2.5 text-sm text-slate-300">
+                    <div className="flex items-center space-x-2.5">
+                      <Package className="h-4 w-4 text-emerald-400" />
+                      <span>Available: <strong className="text-white">{l.quantity - l.reservedQty} {l.unit}</strong></span>
+                    </div>
+                    <div className="flex items-center space-x-2.5">
+                      <MapPin className="h-4 w-4 text-emerald-400" />
+                      <span>District: <strong className="text-white">{l.pickupDistrict || 'Andhra Pradesh'}</strong> ({l.pickupArea || 'General'})</span>
+                    </div>
+                    <div className="flex items-center space-x-2.5">
+                      <Calendar className="h-4 w-4 text-amber-400" />
+                      <span>Expires: {new Date(l.expiryAt).toLocaleString()}</span>
+                    </div>
                   </div>
                 </div>
               </div>

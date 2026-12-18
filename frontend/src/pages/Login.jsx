@@ -23,10 +23,9 @@ export default function Login() {
       navigate(getRoleHome(user.role), { replace: true });
     } catch (err) {
       const status = err.response?.status;
-      const serverDetail = err.response?.data?.detail;
+      const serverDetail = err.response?.data?.message;
       if (status >= 500 && status !== 503) {
-        const traceId = err.response?.data?.traceId;
-        setError(`FoodBridge could not complete sign-in. Please try again.${traceId ? ` Reference: ${traceId}` : ''}`);
+        setError('FoodBridge could not complete sign-in. Please try again.');
       } else {
         setError(serverDetail || err.message || 'We could not sign you in. Check your details and try again.');
       }
@@ -44,10 +43,9 @@ export default function Login() {
       navigate(getRoleHome(user.role), { replace: true });
     } catch (err) {
       const status = err.response?.status;
-      const serverDetail = err.response?.data?.detail;
+      const serverDetail = err.response?.data?.message;
       if (status >= 500 && status !== 503) {
-        const traceId = err.response?.data?.traceId;
-        setError(`FoodBridge could not complete sign-in. Please try again.${traceId ? ` Reference: ${traceId}` : ''}`);
+        setError('FoodBridge could not complete sign-in. Please try again.');
       } else {
         setError(serverDetail || err.message || 'We could not sign you in. Check your details and try again.');
       }
