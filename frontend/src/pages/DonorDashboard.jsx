@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { Package, Plus, AlertTriangle, CheckCircle, Clock, Sparkles } from 'lucide-react';
+import { andhraPradeshDistricts } from '../data/andhraPradeshDistricts';
 
 export default function DonorDashboard() {
   const [listings, setListings] = useState([]);
@@ -16,6 +17,7 @@ export default function DonorDashboard() {
     allergenStatus: 'NONE_DECLARED',
     allergens: '',
     pickupArea: '',
+    pickupDistrict: '',
     pickupAddress: '',
     donorAttested: true,
     publishNow: true
@@ -113,7 +115,7 @@ export default function DonorDashboard() {
                       <span>{new Date(l.expiryAt).toLocaleString()}</span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-300">
-                      {l.pickupArea || 'Andhra Pradesh'}
+                      {l.pickupDistrict ? `${l.pickupDistrict} · ` : ''}{l.pickupArea || 'Andhra Pradesh'}
                     </td>
                   </tr>
                 ))}
@@ -189,6 +191,19 @@ export default function DonorDashboard() {
                     className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
                   />
                 </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-300 mb-1">District</label>
+                <select
+                  required
+                  value={formData.pickupDistrict}
+                  onChange={e => setFormData({ ...formData, pickupDistrict: e.target.value })}
+                  className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                >
+                  <option value="">Select an Andhra Pradesh district</option>
+                  {andhraPradeshDistricts.map(district => <option key={district} value={district}>{district}</option>)}
+                </select>
+                <p className="mt-1 text-xs text-slate-400">This district is used to match your available food with reported local needs.</p>
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-1">Pickup Area / Region in AP</label>

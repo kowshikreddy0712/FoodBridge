@@ -6,3 +6,4 @@ target/
 *.log
 *.jar
 *.class
+node_modules/

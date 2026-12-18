@@ -12,6 +12,12 @@ import org.testcontainers.containers.MySQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import java.time.Instant;
+
+import com.foodbridge.listing.FoodListingRepository;
+import com.foodbridge.listing.FoodUnit;
+import com.foodbridge.listing.ListingStatus;
+
 @Testcontainers(disabledWithoutDocker = true)
 @SpringBootTest
 class FoodBridgeApplicationTest {
@@ -34,8 +40,20 @@ class FoodBridgeApplicationTest {
     @Autowired
     private Environment environment;
 
+    @Autowired
+    private FoodListingRepository foodListingRepository;
+
     @Test
     void contextLoadsAndFlywayConfigIsEnabled() {
         assertThat(environment.getProperty("spring.flyway.enabled", Boolean.class)).isTrue();
+    }
+
+    @Test
+    void districtSupplyAggregationQueryRunsAgainstMigratedSchema() {
+        assertThat(foodListingRepository.summarizeAvailableByDistrict(
+            ListingStatus.AVAILABLE,
+            Instant.now(),
+            FoodUnit.PORTION
+        )).isEmpty();
     }
 }

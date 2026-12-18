@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.foodbridge.common.api.PageResponse;
 import com.foodbridge.common.config.UserPrincipal;
 import com.foodbridge.common.exception.ApiException;
+import com.foodbridge.common.location.AndhraPradeshDistricts;
 import com.foodbridge.notification.AuditService;
 import com.foodbridge.organization.OrganizationService;
 import com.foodbridge.organization.OrganizationType;
@@ -46,6 +47,7 @@ public class FoodListingService {
         Instant now = clock.instant();
         validateTimeline(req.preparedAt(), req.expiryAt(), now);
         validateAllergens(req.allergenStatus(), req.allergens());
+        validatePickupDistrict(req.pickupDistrict());
 
         FoodListing listing = new FoodListing(
             org.getId(),
@@ -60,6 +62,7 @@ public class FoodListingService {
             req.allergenStatus(),
             req.allergens(),
             req.pickupArea(),
+            req.pickupDistrict(),
             req.pickupAddress(),
             Boolean.TRUE.equals(req.publishNow()) && Boolean.TRUE.equals(req.donorAttested()),
             now
@@ -118,6 +121,7 @@ public class FoodListingService {
         Instant now = clock.instant();
         validateTimeline(req.preparedAt(), req.expiryAt(), now);
         validateAllergens(req.allergenStatus(), req.allergens());
+        validatePickupDistrict(req.pickupDistrict());
 
         listing.updateDetails(
             req.title().trim(),
@@ -130,6 +134,7 @@ public class FoodListingService {
             req.allergenStatus(),
             req.allergens(),
             req.pickupArea(),
+            req.pickupDistrict(),
             req.pickupAddress(),
             now
         );
@@ -184,6 +189,12 @@ public class FoodListingService {
         }
     }
 
+    private void validatePickupDistrict(String district) {
+        if (!AndhraPradeshDistricts.contains(district)) {
+            throw ApiException.badRequest("INVALID_DISTRICT", "Select a valid Andhra Pradesh district");
+        }
+    }
+
     private String blankToNull(String value) {
         return (value == null || value.isBlank()) ? null : value.trim();
     }
@@ -199,6 +210,7 @@ public class FoodListingService {
         @NotNull AllergenStatus allergenStatus,
         @Size(max = 500) String allergens,
         @Size(max = 120) String pickupArea,
+        @NotBlank @Size(max = 80) String pickupDistrict,
         @Size(max = 255) String pickupAddress,
         Boolean donorAttested,
         Boolean publishNow
@@ -215,6 +227,7 @@ public class FoodListingService {
         @NotNull AllergenStatus allergenStatus,
         @Size(max = 500) String allergens,
         @Size(max = 120) String pickupArea,
+        @NotBlank @Size(max = 80) String pickupDistrict,
         @Size(max = 255) String pickupAddress
     ) {}
 
@@ -235,6 +248,7 @@ public class FoodListingService {
         AllergenStatus allergenStatus,
         String allergens,
         String pickupArea,
+        String pickupDistrict,
         String pickupAddress,
         boolean donorAttested,
         ListingStatus status,
@@ -258,6 +272,7 @@ public class FoodListingService {
                 l.getAllergenStatus(),
                 l.getAllergens(),
                 l.getPickupArea(),
+                l.getPickupDistrict(),
                 l.getPickupAddress(),
                 l.isDonorAttested(),
                 l.getStatus(),

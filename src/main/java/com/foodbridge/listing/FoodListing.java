@@ -63,6 +63,9 @@ public class FoodListing {
     @Column(name = "pickup_area", length = 120)
     private String pickupArea;
 
+    @Column(name = "pickup_district", length = 80)
+    private String pickupDistrict;
+
     @Column(name = "pickup_address", length = 255)
     private String pickupAddress;
 
@@ -100,6 +103,7 @@ public class FoodListing {
         AllergenStatus allergenStatus,
         String allergens,
         String pickupArea,
+        String pickupDistrict,
         String pickupAddress,
         boolean donorAttested,
         Instant now
@@ -117,6 +121,7 @@ public class FoodListing {
         this.allergenStatus = allergenStatus;
         this.allergens = allergens;
         this.pickupArea = pickupArea;
+        this.pickupDistrict = pickupDistrict;
         this.pickupAddress = pickupAddress;
         this.donorAttested = donorAttested;
         this.status = ListingStatus.DRAFT;
@@ -139,6 +144,7 @@ public class FoodListing {
         AllergenStatus allergenStatus,
         String allergens,
         String pickupArea,
+        String pickupDistrict,
         String pickupAddress,
         Instant now
     ) {
@@ -159,6 +165,7 @@ public class FoodListing {
         this.allergenStatus = allergenStatus;
         this.allergens = allergens;
         this.pickupArea = pickupArea;
+        this.pickupDistrict = pickupDistrict;
         this.pickupAddress = pickupAddress;
         this.updatedAt = now;
     }
@@ -237,6 +244,7 @@ public class FoodListing {
     public AllergenStatus getAllergenStatus() { return allergenStatus; }
     public String getAllergens() { return allergens; }
     public String getPickupArea() { return pickupArea; }
+    public String getPickupDistrict() { return pickupDistrict; }
     public String getPickupAddress() { return pickupAddress; }
     public boolean isDonorAttested() { return donorAttested; }
     public ListingStatus getStatus() { return status; }

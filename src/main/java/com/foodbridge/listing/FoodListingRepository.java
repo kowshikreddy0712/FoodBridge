@@ -38,4 +38,21 @@ public interface FoodListingRepository extends JpaRepository<FoodListing, Long> 
     List<FoodListing> findByPublishedAtBetween(Instant from, Instant to);
 
     List<FoodListing> findByStatusAndUpdatedAtBetween(ListingStatus status, Instant from, Instant to);
+
+    @Query("""
+        SELECT l.pickupDistrict AS pickupDistrict,
+               COUNT(l) AS activeListings,
+               SUM(CASE WHEN l.unit = :portionUnit THEN l.quantity - l.reservedQty ELSE 0 END)
+                   AS availablePortions
+        FROM FoodListing l
+        WHERE l.status = :status
+          AND l.expiryAt > :now
+          AND l.pickupDistrict IS NOT NULL
+        GROUP BY l.pickupDistrict
+        """)
+    List<DistrictFoodSupply> summarizeAvailableByDistrict(
+        @Param("status") ListingStatus status,
+        @Param("now") Instant now,
+        @Param("portionUnit") FoodUnit portionUnit
+    );
 }
