@@ -94,7 +94,9 @@ export default function Navbar() {
             <Link to={dashboardPath}>Workspace</Link>
             {user.role === 'DONOR' && <Link to="/donor">Your listings</Link>}
             {user.role === 'RECIPIENT' && <Link to="/recipient">Find food</Link>}
-            <Link to="/hunger-map">Hunger map</Link>
+            {user.role === 'VOLUNTEER' && <Link to="/volunteer-workspace">Route Hub</Link>}
+            {user.role === 'DONOR' && <Link to="/sponsor-dashboard">Sponsor ESG</Link>}
+            <Link to="/hunger-map">Hunger Map</Link>
             <Link to="/verification">Handover</Link>
             <Link to="/reports">Impact</Link>
           </> : <>
@@ -128,6 +130,8 @@ export default function Navbar() {
             <Link to={dashboardPath} tabIndex={menuOpen ? 0 : -1}>Your workspace<ArrowUpRight size={17} /></Link>
             {user.role === 'DONOR' && <Link to="/donor" tabIndex={menuOpen ? 0 : -1}>Your listings<ArrowUpRight size={17} /></Link>}
             {user.role === 'RECIPIENT' && <Link to="/recipient" tabIndex={menuOpen ? 0 : -1}>Find food<ArrowUpRight size={17} /></Link>}
+            {user.role === 'VOLUNTEER' && <Link to="/volunteer-workspace" tabIndex={menuOpen ? 0 : -1}>Route Hub<ArrowUpRight size={17} /></Link>}
+            {user.role === 'DONOR' && <Link to="/sponsor-dashboard" tabIndex={menuOpen ? 0 : -1}>Sponsor ESG<ArrowUpRight size={17} /></Link>}
             <Link to="/hunger-map" tabIndex={menuOpen ? 0 : -1}>Hunger map<ArrowUpRight size={17} /></Link>
             <Link to="/verification" tabIndex={menuOpen ? 0 : -1}>Handover<ArrowUpRight size={17} /></Link>
             <Link to="/reports" tabIndex={menuOpen ? 0 : -1}>Impact reports<ArrowUpRight size={17} /></Link>

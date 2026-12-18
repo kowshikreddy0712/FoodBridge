@@ -7,6 +7,8 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import DonorDashboard from './pages/DonorDashboard';
 import RecipientDiscovery from './pages/RecipientDiscovery';
+import VolunteerWorkspace from './pages/VolunteerWorkspace';
+import SponsorDashboard from './pages/SponsorDashboard';
 import ImpactReport from './pages/ImpactReport';
 import HungerMap from './pages/HungerMap';
 import VerificationPortal from './pages/VerificationPortal';
@@ -52,6 +54,18 @@ export default function App() {
               <Route path="/recipient" element={
                 <PrivateRoute allowedRoles={['RECIPIENT', 'ADMIN']}>
                   <RecipientDiscovery />
+                </PrivateRoute>
+              } />
+
+              <Route path="/volunteer-workspace" element={
+                <PrivateRoute allowedRoles={['VOLUNTEER', 'ADMIN']}>
+                  <VolunteerWorkspace />
+                </PrivateRoute>
+              } />
+
+              <Route path="/sponsor-dashboard" element={
+                <PrivateRoute allowedRoles={['DONOR', 'ADMIN']}>
+                  <SponsorDashboard />
                 </PrivateRoute>
               } />
 
