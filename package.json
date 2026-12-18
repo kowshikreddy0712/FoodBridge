@@ -1,0 +1,16 @@
+{
+  "name": "foodbridge-root",
+  "private": true,
+  "description": "FoodBridge Root Orchestrator",
+  "scripts": {
+    "db:up": "docker compose up -d --wait --wait-timeout 90 mysql",
+    "db:down": "docker compose down",
+    "backend": "node scripts/run-backend.mjs",
+    "frontend": "npm --prefix frontend run dev",
+    "install:all": "npm install && cd frontend && npm install",
+    "dev": "node scripts/prepare-dev.mjs && node scripts/start-docker.mjs && npm run db:up && concurrently --kill-others --names backend,frontend \"npm:backend\" \"npm:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
