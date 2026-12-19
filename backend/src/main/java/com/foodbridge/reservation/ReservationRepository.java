@@ -1,6 +1,7 @@
 package com.foodbridge.reservation;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -27,4 +28,16 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     List<Reservation> findByCreatedAtBetween(Instant from, Instant to);
 
     List<Reservation> findByStatusAndVerifiedAtBetween(ReservationStatus status, Instant from, Instant to);
+
+    @Query("""
+        SELECT r FROM Reservation r
+        JOIN FoodListing l ON r.listingId = l.id
+        WHERE l.title LIKE CONCAT(:prefix, '%')
+          AND r.status IN :statuses
+        ORDER BY r.createdAt ASC
+        """)
+    List<Reservation> findDemoReservationsInStatuses(
+        @Param("prefix") String prefix,
+        @Param("statuses") Collection<ReservationStatus> statuses
+    );
 }

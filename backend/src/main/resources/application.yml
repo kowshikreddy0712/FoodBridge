@@ -19,6 +19,8 @@ spring:
       max-request-size: 5MB
 
 app:
+  demo:
+    flow-interval-ms: ${DEMO_FLOW_INTERVAL_MS:20000}
   jwt:
     secret: ${JWT_SECRET:}
     expiry-minutes: ${JWT_EXPIRY_MINUTES:60}

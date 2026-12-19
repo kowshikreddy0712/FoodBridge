@@ -21,14 +21,18 @@ import com.foodbridge.listing.FoodListingService.CreateListingRequest;
 import com.foodbridge.listing.FoodListingService.ListingResponse;
 import com.foodbridge.listing.FoodListingService.PublishListingRequest;
 import com.foodbridge.listing.FoodListingService.UpdateListingRequest;
+import com.foodbridge.reservation.ReservationService;
+import com.foodbridge.reservation.ReservationService.ReservationResponse;
 
 @RestController
 @RequestMapping("/api/listings")
 public class FoodListingController {
     private final FoodListingService listingService;
+    private final ReservationService reservationService;
 
-    public FoodListingController(FoodListingService listingService) {
+    public FoodListingController(FoodListingService listingService, ReservationService reservationService) {
         this.listingService = listingService;
+        this.reservationService = reservationService;
     }
 
     @PostMapping
@@ -62,6 +66,16 @@ public class FoodListingController {
         return ResponseEntity.ok(listingService.search(status, category, pickupArea, donorOrgId, page, size));
     }
 
+    @GetMapping("/mine")
+    @PreAuthorize("hasRole('DONOR')")
+    public ResponseEntity<PageResponse<ListingResponse>> mine(
+        @AuthenticationPrincipal UserPrincipal principal,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "50") int size
+    ) {
+        return ResponseEntity.ok(listingService.listDonorListings(principal, page, size));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<ListingResponse> get(@PathVariable Long id) {
         return ResponseEntity.ok(listingService.getById(id));
@@ -84,5 +98,16 @@ public class FoodListingController {
         @AuthenticationPrincipal UserPrincipal principal
     ) {
         return ResponseEntity.ok(listingService.cancel(id, principal));
+    }
+
+    @PostMapping("/{id}/reservations")
+    @PreAuthorize("hasRole('RECIPIENT')")
+    public ResponseEntity<ReservationResponse> reserve(
+        @PathVariable Long id,
+        @Valid @RequestBody ReservationService.ReserveRequest request,
+        @AuthenticationPrincipal UserPrincipal principal
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+            .body(reservationService.reserve(id, request, principal));
     }
 }

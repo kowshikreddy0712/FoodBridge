@@ -1,17 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { Search, MapPin, Calendar, Package, Sparkles } from 'lucide-react';
+import DemoModeNotice from '../components/DemoModeNotice';
 
 export default function RecipientDiscovery() {
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedListing, setSelectedListing] = useState(null);
   const [requestedQty, setRequestedQty] = useState('');
+  const [reservations, setReservations] = useState([]);
+  const [reservationError, setReservationError] = useState('');
 
   const fetchListings = async () => {
     try {
       const res = await api.get('/listings?status=AVAILABLE&size=50');
-      setListings(res.data.content || []);
+      setListings(res.data.items || []);
     } catch (err) {
       console.error('Failed to load listings', err);
     } finally {
@@ -19,8 +22,24 @@ export default function RecipientDiscovery() {
     }
   };
 
+  const fetchReservations = async () => {
+    try {
+      const res = await api.get('/reservations/mine?size=50');
+      setReservations(res.data.items || []);
+      setReservationError('');
+    } catch (err) {
+      setReservationError(err.response?.data?.message || 'Failed to load your reservation history');
+    }
+  };
+
   useEffect(() => {
     fetchListings();
+    fetchReservations();
+    const refresh = window.setInterval(() => {
+      fetchListings();
+      fetchReservations();
+    }, 12000);
+    return () => window.clearInterval(refresh);
   }, []);
 
   const handleReserve = async (e) => {
@@ -33,10 +52,9 @@ export default function RecipientDiscovery() {
       }, {
         headers: { 'Idempotency-Key': idempotencyKey }
       });
-      alert('Reservation successfully created!');
       setSelectedListing(null);
       setRequestedQty('');
-      fetchListings();
+      await Promise.all([fetchListings(), fetchReservations()]);
     } catch (err) {
       alert(err.response?.data?.message || 'Failed to reserve listing');
     }
@@ -44,6 +62,7 @@ export default function RecipientDiscovery() {
 
   return (
     <div className="app-dashboard recipient-dashboard max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <DemoModeNotice />
       <div>
         <h1 className="text-3xl font-extrabold text-white tracking-tight">Recipient Discovery</h1>
         <p className="text-slate-400 mt-1">Discover verified surplus food listings across Andhra Pradesh and reserve securely</p>
@@ -101,6 +120,34 @@ export default function RecipientDiscovery() {
           ))}
         </div>
       )}
+
+      <section className="glass-card rounded-2xl border border-slate-700/50 overflow-hidden">
+        <div className="px-6 py-5 border-b border-slate-700/50 flex items-center justify-between">
+          <h2 className="text-lg font-bold text-white">Your reservations and deliveries</h2>
+          <span className="text-xs text-slate-400">{reservations.length} records · refreshes automatically</span>
+        </div>
+        {reservationError && <p role="alert" className="px-6 py-3 text-sm text-rose-300">{reservationError}</p>}
+        {reservations.length === 0 ? (
+          <p className="p-6 text-sm text-slate-400">No reservations yet. New demo and community activity will appear here.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-slate-700/50">
+              <thead><tr>{['Food','Quantity','Status','Order date','Pickup'].map(label => <th key={label} className="px-6 py-3 text-left text-xs text-slate-400 uppercase">{label}</th>)}</tr></thead>
+              <tbody className="divide-y divide-slate-700/40">
+                {reservations.map(reservation => (
+                  <tr key={reservation.id}>
+                    <td className="px-6 py-4 text-sm font-bold text-white">{reservation.listingTitle?.replace(/^\[DEMO\]\s*/, '')}</td>
+                    <td className="px-6 py-4 text-sm text-slate-300">{reservation.requestedQty} {reservation.unit}</td>
+                    <td className="px-6 py-4"><span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-300">{reservation.status.replaceAll('_', ' ')}</span></td>
+                    <td className="px-6 py-4 text-sm text-slate-400">{new Date(reservation.createdAt).toLocaleDateString()}</td>
+                    <td className="px-6 py-4 text-sm text-slate-400">{reservation.pickupSlotAt ? new Date(reservation.pickupSlotAt).toLocaleString() : 'Awaiting schedule'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
 
       {/* Reservation Modal */}
       {selectedListing && (

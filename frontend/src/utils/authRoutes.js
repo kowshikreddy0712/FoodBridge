@@ -7,7 +7,7 @@ export function getRoleHome(role) {
     case 'VOLUNTEER':
       return '/verification';
     case 'ADMIN':
-      return '/reports';
+      return '/admin';
     default:
       return '/';
   }

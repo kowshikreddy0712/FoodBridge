@@ -14,6 +14,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface FoodListingRepository extends JpaRepository<FoodListing, Long> {
+    Page<FoodListing> findByDonorOrgId(Long donorOrgId, Pageable pageable);
+
+    boolean existsByTitleStartingWith(String titlePrefix);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT l FROM FoodListing l WHERE l.id = :id")
     Optional<FoodListing> findByIdForUpdate(@Param("id") Long id);

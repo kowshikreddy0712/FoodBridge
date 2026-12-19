@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { Truck, MapPin, Navigation, CheckCircle, Clock, Sparkles, Route } from 'lucide-react';
+import DemoModeNotice from '../components/DemoModeNotice';
 
 export default function VolunteerWorkspace() {
   const [pickups, setPickups] = useState([]);
@@ -21,6 +22,8 @@ export default function VolunteerWorkspace() {
 
   useEffect(() => {
     fetchPickups();
+    const refresh = window.setInterval(fetchPickups, 12000);
+    return () => window.clearInterval(refresh);
   }, []);
 
   const handleOptimizeRoute = async () => {
@@ -40,6 +43,7 @@ export default function VolunteerWorkspace() {
 
   return (
     <div className="app-dashboard volunteer-dashboard max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <DemoModeNotice />
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-white tracking-tight flex items-center space-x-3">
@@ -99,7 +103,7 @@ export default function VolunteerWorkspace() {
                 <p className="text-sm text-slate-300 mb-4">{p.location}</p>
                 <div className="space-y-2 text-xs text-slate-400 pt-3 border-t border-slate-700/50">
                   <div>Status: <span className="font-bold text-emerald-400">{p.status}</span></div>
-                  <div>Distance to Stop: <strong className="text-white">{p.estimatedDistanceKm} km</strong> ({p.estimatedMinutes} mins)</div>
+                  <div>Pickup: <strong className="text-white">{p.scheduledAt ? new Date(p.scheduledAt).toLocaleString() : 'Schedule pending'}</strong></div>
                 </div>
               </div>
               <div className="mt-6">

@@ -112,6 +112,18 @@ public class FoodListingService {
     }
 
     @Transactional(readOnly = true)
+    public PageResponse<ListingResponse> listDonorListings(UserPrincipal principal, int page, int size) {
+        if (principal.organizationId() == null) {
+            throw ApiException.forbidden("User is not associated with a donor organization");
+        }
+        var pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
+        return PageResponse.from(
+            listingRepository.findByDonorOrgId(principal.organizationId(), pageable)
+                .map(ListingResponse::from)
+        );
+    }
+
+    @Transactional(readOnly = true)
     public ListingResponse getById(Long id) {
         return ListingResponse.from(findOrThrow(id));
     }

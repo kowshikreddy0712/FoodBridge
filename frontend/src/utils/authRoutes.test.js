@@ -6,7 +6,7 @@ test('routes each account role to an implemented workspace', () => {
   assert.equal(getRoleHome('DONOR'), '/donor');
   assert.equal(getRoleHome('RECIPIENT'), '/recipient');
   assert.equal(getRoleHome('VOLUNTEER'), '/verification');
-  assert.equal(getRoleHome('ADMIN'), '/reports');
+  assert.equal(getRoleHome('ADMIN'), '/admin');
   assert.equal(getRoleHome('UNKNOWN'), '/');
 });
 

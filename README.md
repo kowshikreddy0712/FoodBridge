@@ -80,6 +80,19 @@ npm run dev
 ```
 The root `npm run dev` command starts Docker Desktop on Windows if its engine is stopped, starts MySQL, and waits for its health check before launching Spring Boot and Vite together. The local backend launcher activates the `dev` profile, which loads the demo accounts; the demo initializer is disabled in other profiles. Open `http://localhost:3000`. Press `Ctrl+C` to stop the backend and frontend; the database remains available between runs. Stop it with `npm run db:down`.
 
+### Live demo accounts and automatic activity
+
+The local `dev` profile seeds sample organizations, listings, and prior reservation/pickup history. Sign in with any account below (all use `password123` locally):
+
+| Role | Email |
+| --- | --- |
+| Admin | `admin@foodbridge.org` |
+| Donor | `donor@foodbridge.org` |
+| Recipient | `recipient@foodbridge.org` |
+| Volunteer | `volunteer@foodbridge.org` |
+
+During local development, FoodBridge automatically creates and advances clearly marked `[DEMO]` orders through reservation, scheduled pickup, transit, collection, and verified delivery. Dashboard data refreshes automatically. The default stage interval is 20 seconds; set `DEMO_FLOW_INTERVAL_MS` in `.env` to change it. Demo seeding and automatic activity run only with the `dev` Spring profile and should not be enabled against production data.
+
 ### Running services separately
 To start only the database:
 ```bash

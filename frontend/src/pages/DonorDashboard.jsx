@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { Package, Plus, AlertTriangle, CheckCircle, Clock, Sparkles } from 'lucide-react';
 import { andhraPradeshDistricts } from '../data/andhraPradeshDistricts';
+import DemoModeNotice from '../components/DemoModeNotice';
 
 export default function DonorDashboard() {
   const [listings, setListings] = useState([]);
+  const [reservations, setReservations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({
@@ -25,8 +27,8 @@ export default function DonorDashboard() {
 
   const fetchListings = async () => {
     try {
-      const res = await api.get('/listings?size=50');
-      setListings(res.data.content || []);
+      const res = await api.get('/listings/mine?size=50');
+      setListings(res.data.items || []);
     } catch (err) {
       console.error('Failed to load listings', err);
     } finally {
@@ -34,8 +36,23 @@ export default function DonorDashboard() {
     }
   };
 
+  const fetchReservations = async () => {
+    try {
+      const res = await api.get('/reservations/mine?size=50');
+      setReservations(res.data.items || []);
+    } catch (err) {
+      console.error('Failed to load donor reservation history', err);
+    }
+  };
+
   useEffect(() => {
     fetchListings();
+    fetchReservations();
+    const refresh = window.setInterval(() => {
+      fetchListings();
+      fetchReservations();
+    }, 12000);
+    return () => window.clearInterval(refresh);
   }, []);
 
   const handleCreate = async (e) => {
@@ -55,6 +72,7 @@ export default function DonorDashboard() {
 
   return (
     <div className="app-dashboard donor-dashboard max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <DemoModeNotice />
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">Donor Hub</h1>
@@ -69,12 +87,39 @@ export default function DonorDashboard() {
         </button>
       </div>
 
+      <section className="glass-card rounded-2xl border border-slate-700/50 overflow-hidden">
+        <div className="px-6 py-5 border-b border-slate-700/50 flex items-center justify-between">
+          <h2 className="text-lg font-bold text-white">Orders and delivery progress</h2>
+          <span className="text-xs text-slate-400">{reservations.length} records · refreshes automatically</span>
+        </div>
+        {reservations.length === 0 ? (
+          <p className="p-6 text-sm text-slate-400">Recipient reservations and demo deliveries will appear here.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-slate-700/50">
+              <thead><tr>{['Listing','Quantity','Status','Order date','Pickup time'].map(label => <th key={label} className="px-6 py-3 text-left text-xs text-slate-400 uppercase">{label}</th>)}</tr></thead>
+              <tbody className="divide-y divide-slate-700/40">
+                {reservations.map(reservation => (
+                  <tr key={reservation.id}>
+                    <td className="px-6 py-4 text-sm font-bold text-white">{reservation.listingTitle?.replace(/^\[DEMO\]\s*/, '')}</td>
+                    <td className="px-6 py-4 text-sm text-slate-300">{reservation.requestedQty} {reservation.unit}</td>
+                    <td className="px-6 py-4"><span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-300">{reservation.status.replaceAll('_', ' ')}</span></td>
+                    <td className="px-6 py-4 text-sm text-slate-400">{new Date(reservation.createdAt).toLocaleDateString()}</td>
+                    <td className="px-6 py-4 text-sm text-slate-400">{reservation.pickupSlotAt ? new Date(reservation.pickupSlotAt).toLocaleString() : 'Awaiting schedule'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       {/* Listings Table Card */}
       <div className="glass-card rounded-2xl overflow-hidden border border-slate-700/50 shadow-2xl">
         <div className="px-6 py-5 border-b border-slate-700/50 bg-slate-800/40 flex items-center justify-between">
-          <h3 className="text-lg font-bold text-white">Active Surplus Listings</h3>
+          <h3 className="text-lg font-bold text-white">Your food listings and history</h3>
           <span className="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold border border-emerald-500/30">
-            {listings.length} Listings Active
+            {listings.length} Listings
           </span>
         </div>
         {loading ? (
@@ -97,7 +142,7 @@ export default function DonorDashboard() {
                 {listings.map(l => (
                   <tr key={l.id} className="hover:bg-slate-800/50 transition">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-bold text-white">{l.title}</div>
+                      <div className="text-sm font-bold text-white">{l.title.replace(/^\[DEMO\]\s*/, '')}</div>
                       <div className="text-xs text-slate-400">{l.category}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-200 font-semibold">

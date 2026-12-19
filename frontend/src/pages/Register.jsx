@@ -9,9 +9,13 @@ export default function Register() {
     name: '',
     email: '',
     password: '',
+    confirmPassword: '',
     role: 'DONOR',
     organizationName: '',
+    organizationType: 'DONOR_ORG',
     serviceArea: '',
+    address: '',
+    phone: '',
     contactInfo: ''
   });
   const [error, setError] = useState('');
@@ -30,10 +34,20 @@ export default function Register() {
       setError('Password must be at least 12 characters long.');
       return;
     }
+    if (formData.password !== formData.confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
     setError('');
     setLoading(true);
     try {
-      const user = await register({ ...formData, email: formData.email.trim() });
+      const contactInfo = [formData.phone, formData.address].filter(Boolean).join(' · ');
+      const user = await register({
+        ...formData,
+        organizationType: formData.role === 'RECIPIENT' ? 'RECIPIENT_ORG' : 'DONOR_ORG',
+        contactInfo,
+        email: formData.email.trim()
+      });
       navigate(getRoleHome(user.role), { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Registration failed');
@@ -62,6 +76,8 @@ export default function Register() {
               <input id="register-name" type="text" name="name" autoComplete="name" required maxLength={100} value={formData.name} onChange={handleChange} placeholder="Your full name" />
               <label htmlFor="register-email">Email address</label>
               <input id="register-email" type="email" name="email" autoComplete="email" required maxLength={100} value={formData.email} onChange={handleChange} placeholder="you@organization.org" />
+              <label htmlFor="register-phone">Phone number</label>
+              <input id="register-phone" type="tel" name="phone" autoComplete="tel" required maxLength={30} value={formData.phone} onChange={handleChange} placeholder="+91 98765 43210" />
               <label htmlFor="register-role">How would you like to help?</label>
               <select id="register-role" name="role" value={formData.role} onChange={handleChange}>
                 <option value="DONOR">Share surplus food</option>
@@ -73,9 +89,13 @@ export default function Register() {
                 <input id="register-organization" type="text" name="organizationName" autoComplete="organization" required maxLength={200} value={formData.organizationName} onChange={handleChange} placeholder="Your organization or community group" />
                 <label htmlFor="register-area">Service area <span className="auth-optional">(optional)</span></label>
                 <input id="register-area" type="text" name="serviceArea" autoComplete="address-level2" value={formData.serviceArea} onChange={handleChange} placeholder="City or neighborhood" />
+                <label htmlFor="register-address">Organization address</label>
+                <input id="register-address" type="text" name="address" autoComplete="street-address" required maxLength={255} value={formData.address} onChange={handleChange} placeholder="Street, district, Andhra Pradesh" />
               </>}
               <label htmlFor="register-password">Create a password <span className="auth-optional">12 characters minimum</span></label>
               <div className="auth-input-wrap"><input id="register-password" type={showPassword ? 'text' : 'password'} name="password" autoComplete="new-password" required minLength={12} maxLength={100} value={formData.password} onChange={handleChange} placeholder="At least 12 characters" /><button className="password-toggle" type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
+              <label htmlFor="register-confirm-password">Confirm password</label>
+              <input id="register-confirm-password" type={showPassword ? 'text' : 'password'} name="confirmPassword" autoComplete="new-password" required minLength={12} maxLength={100} value={formData.confirmPassword} onChange={handleChange} placeholder="Re-enter your password" />
               <button type="submit" disabled={loading} className="auth-submit">{loading ? <><span className="auth-spinner" /> Creating your account…</> : <>Create account <ArrowRight size={17} /></>}</button>
             </form>
             <p className="auth-switch">Already part of the community? <Link to="/login">Sign in <ArrowRight size={14} /></Link></p>

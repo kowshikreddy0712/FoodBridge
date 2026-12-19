@@ -65,14 +65,26 @@ public class Reservation {
         Instant holdExpiresAt,
         Instant now
     ) {
+        this(listingId, recipientOrgId, createdByUserId, requestedQty, holdExpiresAt, now, now);
+    }
+
+    public Reservation(
+        Long listingId,
+        Long recipientOrgId,
+        Long createdByUserId,
+        BigDecimal requestedQty,
+        Instant holdExpiresAt,
+        Instant createdAt,
+        Instant updatedAt
+    ) {
         this.listingId = listingId;
         this.recipientOrgId = recipientOrgId;
         this.createdByUserId = createdByUserId;
         this.requestedQty = requestedQty;
         this.status = ReservationStatus.RESERVED;
         this.holdExpiresAt = holdExpiresAt;
-        this.createdAt = now;
-        this.updatedAt = now;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
     }
 
     public void confirmPickupSlot(Instant slotAt, Instant now) {

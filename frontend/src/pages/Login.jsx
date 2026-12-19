@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { AlertCircle, ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UtensilsCrossed, Building2, HeartHandshake, Truck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UtensilsCrossed, Building2, HeartHandshake, Truck, ShieldCheck } from 'lucide-react';
 import { getRoleHome } from '../utils/authRoutes';
 
 export default function Login() {
@@ -76,7 +76,7 @@ export default function Login() {
             {/* Robinhood-inspired Quick Category Login Cards for High Reliability & Easy Navigation */}
             <div className="my-6 space-y-3">
               <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Quick Access by Category:</p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={() => handleQuickDemo('donor@foodbridge.org', 'password123')}
@@ -105,6 +105,16 @@ export default function Login() {
                   <Truck className="h-5 w-5 text-amber-400 mb-1 group-hover:scale-110 transition" />
                   <span className="text-xs font-bold text-white">Volunteer</span>
                   <span className="text-[10px] text-slate-400">Pickup & Handover</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleQuickDemo('admin@foodbridge.org', 'password123')}
+                  className="flex flex-col items-center p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 text-center transition group"
+                >
+                  <ShieldCheck className="h-5 w-5 text-sky-400 mb-1 group-hover:scale-110 transition" />
+                  <span className="text-xs font-bold text-white">Platform Admin</span>
+                  <span className="text-[10px] text-slate-400">Review & Monitor</span>
                 </button>
               </div>
             </div>

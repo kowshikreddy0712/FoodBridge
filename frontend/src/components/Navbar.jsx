@@ -95,9 +95,10 @@ export default function Navbar() {
             {user.role === 'DONOR' && <Link to="/donor">Your listings</Link>}
             {user.role === 'RECIPIENT' && <Link to="/recipient">Find food</Link>}
             {user.role === 'VOLUNTEER' && <Link to="/volunteer-workspace">Route Hub</Link>}
+            {user.role === 'ADMIN' && <Link to="/admin">Admin</Link>}
             {user.role === 'DONOR' && <Link to="/sponsor-dashboard">Sponsor ESG</Link>}
             <Link to="/hunger-map">Hunger Map</Link>
-            <Link to="/verification">Handover</Link>
+            {(user.role === 'VOLUNTEER' || user.role === 'ADMIN') && <Link to="/verification">Handover</Link>}
             <Link to="/reports">Impact</Link>
           </> : <>
             {publicLinks.map(([label, href]) => <a href={href} key={label}>{label}</a>)}
@@ -132,8 +133,9 @@ export default function Navbar() {
             {user.role === 'RECIPIENT' && <Link to="/recipient" tabIndex={menuOpen ? 0 : -1}>Find food<ArrowUpRight size={17} /></Link>}
             {user.role === 'VOLUNTEER' && <Link to="/volunteer-workspace" tabIndex={menuOpen ? 0 : -1}>Route Hub<ArrowUpRight size={17} /></Link>}
             {user.role === 'DONOR' && <Link to="/sponsor-dashboard" tabIndex={menuOpen ? 0 : -1}>Sponsor ESG<ArrowUpRight size={17} /></Link>}
+            {user.role === 'ADMIN' && <Link to="/admin" tabIndex={menuOpen ? 0 : -1}>Admin dashboard<ArrowUpRight size={17} /></Link>}
             <Link to="/hunger-map" tabIndex={menuOpen ? 0 : -1}>Hunger map<ArrowUpRight size={17} /></Link>
-            <Link to="/verification" tabIndex={menuOpen ? 0 : -1}>Handover<ArrowUpRight size={17} /></Link>
+            {(user.role === 'VOLUNTEER' || user.role === 'ADMIN') && <Link to="/verification" tabIndex={menuOpen ? 0 : -1}>Handover<ArrowUpRight size={17} /></Link>}
             <Link to="/reports" tabIndex={menuOpen ? 0 : -1}>Impact reports<ArrowUpRight size={17} /></Link>
           </>}
           <Link className="mobile-nav-cta" to={user ? dashboardPath : '/register'} tabIndex={menuOpen ? 0 : -1}>{user ? 'Open workspace' : 'Get involved'} <ArrowUpRight size={17} /></Link>

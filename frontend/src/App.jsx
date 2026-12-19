@@ -13,6 +13,7 @@ import ImpactReport from './pages/ImpactReport';
 import HungerMap from './pages/HungerMap';
 import VerificationPortal from './pages/VerificationPortal';
 import CommunityPages from './pages/CommunityPages';
+import AdminDashboard from './pages/AdminDashboard';
 
 function PrivateRoute({ children, allowedRoles }) {
   const { user, loading } = useAuth();
@@ -76,7 +77,7 @@ export default function App() {
               } />
 
               <Route path="/verification" element={
-                <PrivateRoute>
+                <PrivateRoute allowedRoles={['VOLUNTEER', 'ADMIN']}>
                   <VerificationPortal />
                 </PrivateRoute>
               } />
@@ -84,6 +85,12 @@ export default function App() {
               <Route path="/reports" element={
                 <PrivateRoute>
                   <ImpactReport />
+                </PrivateRoute>
+              } />
+
+              <Route path="/admin" element={
+                <PrivateRoute allowedRoles={['ADMIN']}>
+                  <AdminDashboard />
                 </PrivateRoute>
               } />
 

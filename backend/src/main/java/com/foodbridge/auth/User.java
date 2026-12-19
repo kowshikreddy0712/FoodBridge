@@ -61,6 +61,11 @@ public class User {
         return status == UserStatus.ACTIVE;
     }
 
+    public void setStatus(UserStatus status, Instant now) {
+        this.status = status;
+        this.updatedAt = now;
+    }
+
     public Long getId() { return id; }
     public String getName() { return name; }
     public String getEmail() { return email; }
