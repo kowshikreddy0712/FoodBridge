@@ -4,8 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+<<<<<<< HEAD
     "dev": "node ../scripts/dev.mjs",
     "dev:frontend": "vite",
+=======
+    "dev": "vite",
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
     "build": "vite build",
     "preview": "vite preview"
   },

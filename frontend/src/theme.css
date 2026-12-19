@@ -58,7 +58,10 @@
 
   --fb-font-body: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fb-font-head: 'Manrope', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+<<<<<<< HEAD
   --fb-font-script: 'Caveat', 'Segoe Script', cursive;
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 
   /* Legacy aliases kept for inline styles and older feature hooks */
   --fb-border: var(--fb-line);
@@ -1377,6 +1380,7 @@ input[type='file'].fb-input {
   border-bottom: 1px solid var(--fb-line);
 }
 
+<<<<<<< HEAD
 .site-header-home {
   position: absolute;
   inset: 0 0 auto;
@@ -1428,6 +1432,8 @@ input[type='file'].fb-input {
   color: #fff;
 }
 
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 .nav-inner {
   display: flex;
   align-items: center;
@@ -2037,6 +2043,7 @@ input[type='file'].fb-input {
   pointer-events: none;
 }
 
+<<<<<<< HEAD
 .hero-cover {
   display: flex;
   min-height: clamp(620px, 88vh, 850px);
@@ -2193,6 +2200,8 @@ input[type='file'].fb-input {
   transform: translate(50%, 3px);
 }
 
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 .hero-grid {
   position: relative;
   z-index: 1;
@@ -2204,6 +2213,7 @@ input[type='file'].fb-input {
 
 .hero-copy {
   min-width: 0;
+<<<<<<< HEAD
   animation: hero-arrive 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -2216,6 +2226,8 @@ input[type='file'].fb-input {
     opacity: 1;
     transform: translateY(0);
   }
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 }
 
 .hero-pill {
@@ -2249,6 +2261,7 @@ input[type='file'].fb-input {
   display: inline;
 }
 
+<<<<<<< HEAD
 .hero-script-note {
   width: fit-content;
   margin: -0.75rem 0 1.05rem 0.15rem;
@@ -2260,6 +2273,8 @@ input[type='file'].fb-input {
   transform: rotate(-2deg);
 }
 
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 .hero-lead {
   max-width: 545px;
   margin-bottom: 1.8rem;
@@ -2301,7 +2316,10 @@ input[type='file'].fb-input {
   position: relative;
   min-width: 0;
   padding: 0.4rem 0 1.4rem 1.4rem;
+<<<<<<< HEAD
   animation: hero-arrive 520ms 70ms cubic-bezier(0.22, 1, 0.36, 1) both;
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 }
 
 .hero-photo {
@@ -2469,11 +2487,14 @@ input[type='file'].fb-input {
   padding: 0 0 0.5rem;
 }
 
+<<<<<<< HEAD
 .landing .metric-section {
   padding: 0;
   background: #252824;
 }
 
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 .metric-band {
   position: relative;
   z-index: 2;
@@ -2487,6 +2508,7 @@ input[type='file'].fb-input {
   box-shadow: var(--fb-shadow-md);
 }
 
+<<<<<<< HEAD
 .landing .metric-band {
   padding: 1.65rem 0;
   border: 0;
@@ -2513,6 +2535,8 @@ input[type='file'].fb-input {
   color: rgba(255, 255, 255, 0.62);
 }
 
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 .metric-item {
   display: flex;
   align-items: center;
@@ -3934,6 +3958,7 @@ html[data-theme='dark'] .fb-stars {
   position: relative;
 }
 
+<<<<<<< HEAD
 .landing.motion-ready [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
@@ -4146,6 +4171,8 @@ html[data-theme='dark'] .fb-stars {
   color: var(--fb-text-muted);
 }
 
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 .editorial-section,
 .feed-section,
 .roles-section,
@@ -4183,6 +4210,7 @@ html[data-theme='dark'] .fb-stars {
   min-width: 0;
 }
 
+<<<<<<< HEAD
 @media (max-width: 860px) {
   .landing .metric-band {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4313,6 +4341,8 @@ html[data-theme='dark'] .fb-stars {
   }
 }
 
+=======
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
 /* --------------------------------------------------------------------------
    20. Workspace primitives — stats, segmented tabs, listing & reservation rows
    -------------------------------------------------------------------------- */
@@ -7821,6 +7851,7 @@ a.discovery-contact-link:hover {
   .zone-card:hover,
   .kitchen-card:hover,
   .demo-btn:hover:not(:disabled),
+<<<<<<< HEAD
   .kpi-card:hover,
   .goal-card:hover {
     transform: none;
@@ -7828,6 +7859,9 @@ a.discovery-contact-link:hover {
 
   .landing.motion-ready [data-reveal] {
     opacity: 1;
+=======
+  .kpi-card:hover {
+>>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
     transform: none;
   }
 
