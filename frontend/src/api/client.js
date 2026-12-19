@@ -63,7 +63,9 @@ export function extractErrorMessage(err) {
   if (Array.isArray(data.errors) && data.errors.length > 0) {
     return data.errors.map((e) => `${e.field}: ${e.message}`).join(' | ');
   }
-  return data.detail || data.title || 'Request failed';
+  const message = [data.detail, data.message, data.title, data.error]
+    .find((value) => typeof value === 'string' && value.trim());
+  return message || 'Request failed';
 }
 
 export default api;
