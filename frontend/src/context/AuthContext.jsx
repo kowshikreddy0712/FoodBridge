@@ -1,58 +1,75 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import api from '../services/api';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import api from '../api/client';
 
 const AuthContext = createContext(null);
 
-export const AuthProvider = ({ children }) => {
+export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [organization, setOrganization] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const token = localStorage.getItem('foodbridge_token');
-    if (token) {
-      api.get('/auth/me')
-        .then(res => setUser(res.data))
-        .catch(() => {
-          localStorage.removeItem('foodbridge_token');
-          setUser(null);
-        })
-        .finally(() => setLoading(false));
-    } else {
+  const loadMe = async () => {
+    const token = localStorage.getItem('fb_access_token');
+    if (!token) {
+      setLoading(false);
+      return;
+    }
+    try {
+      const res = await api.get('/auth/me');
+      setUser(res.data.user);
+      setOrganization(res.data.organization);
+    } catch {
+      localStorage.removeItem('fb_access_token');
+      localStorage.removeItem('fb_refresh_token');
+      setUser(null);
+      setOrganization(null);
+    } finally {
       setLoading(false);
     }
+  };
+
+  useEffect(() => {
+    loadMe();
   }, []);
 
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password });
-    if (!res.data?.accessToken || !res.data?.user?.role) {
-      throw new Error('The server returned an invalid sign-in response. Please try again.');
-    }
-    localStorage.setItem('foodbridge_token', res.data.accessToken);
+    localStorage.setItem('fb_access_token', res.data.accessToken);
+    localStorage.setItem('fb_refresh_token', res.data.refreshToken);
     setUser(res.data.user);
-    return res.data.user;
+    setOrganization(res.data.organization);
+    return res.data;
   };
 
-  const register = async (formData) => {
-    const res = await api.post('/auth/register', formData);
-    if (!res.data?.accessToken || !res.data?.user?.role) {
-      throw new Error('The server returned an invalid registration response. Please try again.');
-    }
-    localStorage.setItem('foodbridge_token', res.data.accessToken);
+  const register = async (payload) => {
+    const res = await api.post('/auth/register', payload);
+    localStorage.setItem('fb_access_token', res.data.accessToken);
+    localStorage.setItem('fb_refresh_token', res.data.refreshToken);
     setUser(res.data.user);
-    return res.data.user;
+    setOrganization(res.data.organization);
+    return res.data;
   };
 
-  const logout = () => {
-    localStorage.removeItem('foodbridge_token');
+  const logout = async () => {
+    const refreshToken = localStorage.getItem('fb_refresh_token');
+    try {
+      await api.post('/auth/logout', { refreshToken });
+    } catch {
+      // ignore logout network errors
+    }
+    localStorage.removeItem('fb_access_token');
+    localStorage.removeItem('fb_refresh_token');
     setUser(null);
-    window.location.href = '/login';
+    setOrganization(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+    <AuthContext.Provider value={{ user, organization, loading, login, register, logout, refreshMe: loadMe }}>
       {children}
     </AuthContext.Provider>
   );
-};
+}
 
-export const useAuth = () => useContext(AuthContext);
+export function useAuth() {
+  return useContext(AuthContext);
+}

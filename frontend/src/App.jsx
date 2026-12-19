@@ -1,117 +1,104 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import Footer from './components/Footer';
 import Navbar from './components/Navbar';
-import Home from './pages/Home';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import DonorDashboard from './pages/DonorDashboard';
-import RecipientDiscovery from './pages/RecipientDiscovery';
-import VolunteerWorkspace from './pages/VolunteerWorkspace';
-import SponsorDashboard from './pages/SponsorDashboard';
-import ImpactReport from './pages/ImpactReport';
-import HungerMap from './pages/HungerMap';
-import VerificationPortal from './pages/VerificationPortal';
-import CommunityPages from './pages/CommunityPages';
-import AdminDashboard from './pages/AdminDashboard';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { ToastProvider } from './context/ToastContext';
 
-function PrivateRoute({ children, allowedRoles }) {
+const AuthPage = lazy(() => import('./pages/AuthPage'));
+const AvailabilityPage = lazy(() => import('./pages/AvailabilityPage'));
+const CommunityKitchenPage = lazy(() => import('./pages/CommunityKitchenPage'));
+const DonorDashboard = lazy(() => import('./pages/DonorDashboard'));
+const EventsPage = lazy(() => import('./pages/EventsPage'));
+const FoodPassportPage = lazy(() => import('./pages/FoodPassportPage'));
+const FoodRequestsPage = lazy(() => import('./pages/FoodRequestsPage'));
+const HandoverVerificationPage = lazy(() => import('./pages/HandoverVerificationPage'));
+const HungerMapPage = lazy(() => import('./pages/HungerMapPage'));
+const ImpactDashboard = lazy(() => import('./pages/ImpactDashboard'));
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const ListingDetailsPage = lazy(() => import('./pages/ListingDetailsPage'));
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
+const PickupsPage = lazy(() => import('./pages/PickupsPage'));
+const RecipientDiscovery = lazy(() => import('./pages/RecipientDiscovery'));
+const SmartDiscoveryPage = lazy(() => import('./pages/SmartDiscoveryPage'));
+const VolunteerRoutePage = lazy(() => import('./pages/VolunteerRoutePage'));
+const VolunteerSourcingPage = lazy(() => import('./pages/VolunteerSourcingPage'));
+const WasteDiversionPage = lazy(() => import('./pages/WasteDiversionPage'));
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'auto' : 'auto' });
+  }, [pathname]);
+  return null;
+}
+
+function PageFallback() {
+  return (
+    <div className="fb-page">
+      <div className="fb-container">
+        <div className="skeleton-stack" aria-label="Loading page" role="status">
+          <div className="fb-skeleton" style={{ height: 26, width: 140 }} />
+          <div className="fb-skeleton" style={{ height: 42, width: 'min(420px, 70%)' }} />
+          <div className="fb-skeleton" style={{ height: 190 }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
-
   if (loading) {
-    return <div className="route-loading" role="status"><span className="auth-spinner" /> Loading your FoodBridge workspace…</div>;
+    return <PageFallback />;
   }
-
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/" replace />;
-  }
-
+  if (!user) return <Navigate to="/auth" replace />;
+  if (roles && !roles.includes(user.role)) return <Navigate to="/" replace />;
   return children;
 }
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-      <div className="app-shell">
-          <a className="skip-link" href="#main-content">Skip to content</a>
-          <Navbar />
-          <main className="flex-grow" id="main-content" tabIndex="-1">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-
-              <Route path="/donor" element={
-                <PrivateRoute allowedRoles={['DONOR', 'ADMIN']}>
-                  <DonorDashboard />
-                </PrivateRoute>
-              } />
-
-              <Route path="/recipient" element={
-                <PrivateRoute allowedRoles={['RECIPIENT', 'ADMIN']}>
-                  <RecipientDiscovery />
-                </PrivateRoute>
-              } />
-
-              <Route path="/volunteer-workspace" element={
-                <PrivateRoute allowedRoles={['VOLUNTEER', 'ADMIN']}>
-                  <VolunteerWorkspace />
-                </PrivateRoute>
-              } />
-
-              <Route path="/sponsor-dashboard" element={
-                <PrivateRoute allowedRoles={['DONOR', 'ADMIN']}>
-                  <SponsorDashboard />
-                </PrivateRoute>
-              } />
-
-              <Route path="/hunger-map" element={
-                <PrivateRoute>
-                  <HungerMap />
-                </PrivateRoute>
-              } />
-
-              <Route path="/verification" element={
-                <PrivateRoute allowedRoles={['VOLUNTEER', 'ADMIN']}>
-                  <VerificationPortal />
-                </PrivateRoute>
-              } />
-
-              <Route path="/reports" element={
-                <PrivateRoute>
-                  <ImpactReport />
-                </PrivateRoute>
-              } />
-
-              <Route path="/admin" element={
-                <PrivateRoute allowedRoles={['ADMIN']}>
-                  <AdminDashboard />
-                </PrivateRoute>
-              } />
-
-              <Route path="/about" element={<CommunityPages />} />
-              <Route path="/programs" element={<CommunityPages />} />
-              <Route path="/programs/:programId" element={<CommunityPages />} />
-              <Route path="/events" element={<CommunityPages />} />
-              <Route path="/events/:eventId" element={<CommunityPages />} />
-              <Route path="/volunteer" element={<CommunityPages />} />
-              <Route path="/donate" element={<CommunityPages />} />
-              <Route path="/blog" element={<CommunityPages />} />
-              <Route path="/blog/:slug" element={<CommunityPages />} />
-              <Route path="/contact" element={<CommunityPages />} />
-              <Route path="/privacy-policy" element={<CommunityPages />} />
-              <Route path="/terms" element={<CommunityPages />} />
-
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </main>
-        </div>
-      </BrowserRouter>
-    </AuthProvider>
+    <ThemeProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <ScrollToTop />
+            <a className="skip-link" href="#main-content">Skip to main content</a>
+            <div className="app-shell">
+              <Navbar />
+              <main id="main-content" className="app-main" tabIndex={-1}>
+                <Suspense fallback={<PageFallback />}>
+                  <Routes>
+                    <Route path="/" element={<LandingPage />} />
+                    <Route path="/auth" element={<AuthPage />} />
+                    <Route path="/donor" element={<ProtectedRoute roles={['DONOR']}><DonorDashboard /></ProtectedRoute>} />
+                    <Route path="/waste-diversion" element={<ProtectedRoute roles={['DONOR']}><WasteDiversionPage /></ProtectedRoute>} />
+                    <Route path="/events" element={<ProtectedRoute><EventsPage /></ProtectedRoute>} />
+                    <Route path="/discover" element={<ProtectedRoute roles={['RECIPIENT']}><RecipientDiscovery /></ProtectedRoute>} />
+                    <Route path="/smart-discovery" element={<ProtectedRoute roles={['RECIPIENT']}><SmartDiscoveryPage /></ProtectedRoute>} />
+                    <Route path="/kitchen" element={<ProtectedRoute roles={['RECIPIENT']}><CommunityKitchenPage /></ProtectedRoute>} />
+                    <Route path="/sourcing" element={<ProtectedRoute roles={['VOLUNTEER']}><VolunteerSourcingPage /></ProtectedRoute>} />
+                    <Route path="/routes" element={<ProtectedRoute roles={['VOLUNTEER']}><VolunteerRoutePage /></ProtectedRoute>} />
+                    <Route path="/requests" element={<ProtectedRoute><FoodRequestsPage /></ProtectedRoute>} />
+                    <Route path="/availability" element={<ProtectedRoute><AvailabilityPage /></ProtectedRoute>} />
+                    <Route path="/hunger-map" element={<ProtectedRoute><HungerMapPage /></ProtectedRoute>} />
+                    <Route path="/listings/:id" element={<ProtectedRoute><ListingDetailsPage /></ProtectedRoute>} />
+                    <Route path="/pickups" element={<ProtectedRoute><PickupsPage /></ProtectedRoute>} />
+                    <Route path="/pickups/:id/verify" element={<ProtectedRoute><HandoverVerificationPage /></ProtectedRoute>} />
+                    <Route path="/passport/:reference" element={<ProtectedRoute><FoodPassportPage /></ProtectedRoute>} />
+                    <Route path="/impact" element={<ProtectedRoute roles={['DONOR', 'RECIPIENT']}><ImpactDashboard /></ProtectedRoute>} />
+                    <Route path="/notifications" element={<ProtectedRoute><NotificationsPage /></ProtectedRoute>} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </Routes>
+                </Suspense>
+              </main>
+              <Footer />
+            </div>
+          </BrowserRouter>
+        </AuthProvider>
+      </ToastProvider>
+    </ThemeProvider>
   );
 }

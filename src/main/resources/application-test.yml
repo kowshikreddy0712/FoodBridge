@@ -1,0 +1,12 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+foodbridge:
+  seed:
+    enabled: false
+  storage:
+    evidence-dir: ./target/test-evidence

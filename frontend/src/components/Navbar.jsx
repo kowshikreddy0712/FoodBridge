@@ -1,148 +1,308 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, Moon, Sun, UtensilsCrossed, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import { getRoleHome } from '../utils/authRoutes';
+import { useTheme } from '../context/ThemeContext';
+import Icon from './Icon';
+import StatusBadge from './StatusBadge';
 
-const publicLinks = [
-  ['About', '/about'],
-  ['What we do', '/#programs'],
-  ['Our impact', '/#impact'],
-  ['Events', '/#events'],
-  ['Get involved', '/volunteer'],
-  ['Blog', '/blog'],
-];
+function getInitials(name) {
+  if (!name) return 'FB';
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('') || 'FB';
+}
+
+function getNavItems(user) {
+  if (!user) return [];
+  const items = [];
+  if (user.role === 'DONOR') {
+    items.push(
+      { to: '/donor', label: 'Donor Studio', icon: 'leaf' },
+      { to: '/events', label: 'Events', icon: 'calendar' },
+      { to: '/waste-diversion', label: 'Waste Diversion', icon: 'recycle' }
+    );
+  }
+  if (user.role === 'RECIPIENT') {
+    items.push(
+      { to: '/discover', label: 'Marketplace', icon: 'grid' },
+      { to: '/smart-discovery', label: 'Smart Discovery', icon: 'compass' },
+      { to: '/kitchen', label: 'NightBridge', icon: 'utensils' }
+    );
+  }
+  if (user.role === 'VOLUNTEER') {
+    items.push(
+      { to: '/sourcing', label: 'Sourcing & ID', icon: 'shield' },
+      { to: '/routes', label: 'Route Optimizer', icon: 'route' }
+    );
+  }
+  items.push(
+    { to: '/requests', label: 'Requests', icon: 'inbox' },
+    { to: '/availability', label: 'Availability', icon: 'clock' },
+    { to: '/pickups', label: user.role === 'VOLUNTEER' ? 'My Tasks' : 'Pickups', icon: 'truck' },
+    { to: '/hunger-map', label: 'Hunger Map', icon: 'mapPin' }
+  );
+  if (user.role !== 'VOLUNTEER') {
+    items.push({ to: '/impact', label: 'Impact', icon: 'chart' });
+  }
+  return items;
+}
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, organization, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const navigate = useNavigate();
   const location = useLocation();
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [darkMode, setDarkMode] = useState(() => document.documentElement.dataset.theme === 'dark');
-  const isHome = location.pathname === '/';
-  const dashboardPath = user ? getRoleHome(user.role) : '/';
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef(null);
 
-  const toggleTheme = () => {
-    const nextTheme = darkMode ? 'light' : 'dark';
-    document.documentElement.dataset.theme = nextTheme;
-    setDarkMode(nextTheme === 'dark');
-    try {
-      localStorage.setItem('foodbridge_theme', nextTheme);
-    } catch (error) {
-      console.warn('FoodBridge could not save the color theme preference.', error);
+  useEffect(() => {
+    if (!user) {
+      setUnreadCount(0);
+      return;
     }
-  };
-
-  useEffect(() => {
-    const updateScroll = () => {
-      setScrolled(window.scrollY > 24);
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
+    let active = true;
+    const fetchUnread = async () => {
+      try {
+        const res = await api.get('/notifications?size=1');
+        if (active) setUnreadCount(res.data.unreadCount || 0);
+      } catch {
+        // ignore polling error
+      }
     };
-    updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    return () => window.removeEventListener('scroll', updateScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [menuOpen]);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname, location.hash]);
-
-  useEffect(() => {
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setMenuOpen(false);
+    fetchUnread();
+    const timer = setInterval(fetchUnread, 15000);
+    return () => {
+      active = false;
+      clearInterval(timer);
     };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, []);
+  }, [user, location.pathname]);
 
   useEffect(() => {
-    const titles = {
-      '/': 'FoodBridge — Good food deserves a good home',
-      '/about': 'Our story | FoodBridge',
-      '/programs': 'Our programs | FoodBridge',
-      '/events': 'Community events | FoodBridge',
-      '/volunteer': 'Volunteer with us | FoodBridge',
-      '/donate': 'Support local food rescue | FoodBridge',
-      '/blog': 'Community stories | FoodBridge',
-      '/contact': 'Contact FoodBridge',
-      '/privacy-policy': 'Privacy policy | FoodBridge',
-      '/terms': 'Terms of service | FoodBridge',
-    };
-    const title = titles[location.pathname] || 'FoodBridge — Good food deserves a good home';
-    document.title = title;
-    const description = document.querySelector('meta[name="description"]');
-    if (description) description.setAttribute('content', 'FoodBridge connects surplus food donors, verified recipient organizations, and volunteers to build stronger, more nourished communities.');
+    setMobileOpen(false);
+    setUserMenuOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (!userMenuOpen) return undefined;
+    const handlePointer = (e) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
+        setUserMenuOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setUserMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointer);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handlePointer);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [userMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  const handleLogout = async () => {
+    setUserMenuOpen(false);
+    setMobileOpen(false);
+    await logout();
+    navigate('/');
+  };
+
+  const navItems = getNavItems(user);
+
   return (
-    <header className={`site-nav${scrolled ? ' nav-scrolled' : ''}${isHome ? ' nav-home' : ''}`}>
-      <div className="nav-progress" style={{ width: `${progress}%` }} />
-      <div className="nav-inner">
-        <Link to="/" className="brand-lockup" aria-label="FoodBridge home">
-          <span className="brand-mark"><UtensilsCrossed size={18} /></span>
-          <span>foodbridge<span className="brand-period">.</span></span>
+    <>
+      <header className="site-header no-print">
+        <div className="fb-container nav-inner">
+        <Link className="nav-brand" to="/" aria-label="FoodBridge home">
+          <span className="brand-mark" aria-hidden="true">
+            <Icon name="leaf" size={19} strokeWidth={2} />
+          </span>
+          <span className="brand-text-wrap">
+            <span className="brand-text">FoodBridge</span>
+            <span className="brand-sub">Surplus rescue network</span>
+          </span>
         </Link>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {user ? <>
-            <Link to={dashboardPath}>Workspace</Link>
-            {user.role === 'DONOR' && <Link to="/donor">Your listings</Link>}
-            {user.role === 'RECIPIENT' && <Link to="/recipient">Find food</Link>}
-            {user.role === 'VOLUNTEER' && <Link to="/volunteer-workspace">Route Hub</Link>}
-            {user.role === 'ADMIN' && <Link to="/admin">Admin</Link>}
-            {user.role === 'DONOR' && <Link to="/sponsor-dashboard">Sponsor ESG</Link>}
-            <Link to="/hunger-map">Hunger Map</Link>
-            {(user.role === 'VOLUNTEER' || user.role === 'ADMIN') && <Link to="/verification">Handover</Link>}
-            <Link to="/reports">Impact</Link>
-          </> : <>
-            {publicLinks.map(([label, href]) => <a href={href} key={label}>{label}</a>)}
-            <Link to="/contact">Contact</Link>
-          </>}
-        </nav>
+
+        {!user ? (
+          <nav className="nav-public" aria-label="Primary">
+            <a className="nav-link" href="/#how-it-works">How it works</a>
+            <a className="nav-link" href="/#available-surplus">Available food</a>
+            <a className="nav-link" href="/#impact-sdg">Impact</a>
+          </nav>
+        ) : (
+          <nav className="nav-links" aria-label="Primary">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                to={item.to}
+              >
+                <Icon name={item.icon} size={15} />
+                <span>{item.label}</span>
+              </NavLink>
+            ))}
+          </nav>
+        )}
+
         <div className="nav-actions">
-          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`} title={`Switch to ${darkMode ? 'light' : 'dark'} mode`}>
-            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
           </button>
-          {user ? (
+
+          {!user ? (
             <>
-              <Link to={dashboardPath} className="nav-account">{user.name}</Link>
-              <button type="button" className="nav-sign-in" onClick={logout}>Sign out</button>
+              <Link className="fb-btn fb-btn-outline fb-btn-sm nav-desktop-only" to="/auth">Sign in</Link>
+              <Link className="fb-btn fb-btn-primary fb-btn-sm nav-desktop-only" to="/auth?mode=register">
+                Get started
+                <Icon name="arrowRight" size={15} />
+              </Link>
+              <Link className="icon-btn nav-mobile-only" to="/auth?mode=register" aria-label="Get started">
+                <Icon name="arrowUpRight" size={18} />
+              </Link>
             </>
-          ) : <Link to="/login" className="nav-sign-in">Sign in</Link>}
-          <Link to={user ? dashboardPath : '/register'} className="nav-cta">{user?.role === 'DONOR' ? 'Share food' : user ? 'Open workspace' : 'Get involved'} <ArrowUpRight size={15} /></Link>
-          <button type="button" className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation">
-            {menuOpen ? <X size={23} /> : <Menu size={23} />}
-          </button>
+          ) : (
+            <>
+              <Link
+                className="icon-btn nav-bell"
+                to="/notifications"
+                aria-label={`Alerts${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
+                title="Alerts"
+              >
+                <Icon name="bell" size={18} />
+                {unreadCount > 0 && <span className="nav-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>}
+              </Link>
+
+              <div className="nav-user" ref={userMenuRef}>
+                <button
+                  type="button"
+                  className={`nav-user-trigger${userMenuOpen ? ' open' : ''}`}
+                  onClick={() => setUserMenuOpen((prev) => !prev)}
+                  aria-haspopup="menu"
+                  aria-expanded={userMenuOpen}
+                >
+                  <span className="nav-avatar" aria-hidden="true">{getInitials(user.name)}</span>
+                  <span className="nav-user-meta">
+                    <span className="nav-user-name">{user.name}</span>
+                    <span className="nav-user-role">{organization ? organization.name : user.role}</span>
+                  </span>
+                  <Icon name="chevronDown" size={15} />
+                </button>
+
+                {userMenuOpen && (
+                  <div className="nav-user-panel" role="menu">
+                    <div className="nav-user-panel-head">
+                      <div className="nav-user-panel-name">{user.name}</div>
+                      <div className="nav-user-panel-org">
+                        {organization ? organization.name : user.role}
+                      </div>
+                      <div className="nav-user-panel-tags">
+                        <span className="fb-pill fb-pill-neutral">{user.role.replaceAll('_', ' ')}</span>
+                        {organization && <StatusBadge status={organization.verificationStatus} />}
+                      </div>
+                    </div>
+                    <Link className="nav-menu-item" to="/notifications" role="menuitem">
+                      <Icon name="bell" size={16} />
+                      Alerts
+                      {unreadCount > 0 && <span className="nav-menu-count">{unreadCount}</span>}
+                    </Link>
+                    <Link className="nav-menu-item" to="/requests" role="menuitem">
+                      <Icon name="inbox" size={16} />
+                      Requests
+                    </Link>
+                    <button type="button" className="nav-menu-item danger" onClick={handleLogout} role="menuitem">
+                      <Icon name="logout" size={16} />
+                      Sign out
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                className="icon-btn nav-menu-btn"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileOpen}
+              >
+                <Icon name={mobileOpen ? 'x' : 'menu'} size={20} />
+              </button>
+            </>
+          )}
         </div>
       </div>
-      <div className={`mobile-nav${menuOpen ? ' mobile-nav-open' : ''}`} id="mobile-navigation" aria-hidden={!menuOpen}>
-        <nav aria-label="Mobile navigation">
-          {!user && <>
-            {publicLinks.map(([label, href]) => <a href={href} key={label} tabIndex={menuOpen ? 0 : -1}>{label}<ArrowUpRight size={17} /></a>)}
-            <Link to="/contact" tabIndex={menuOpen ? 0 : -1}>Contact<ArrowUpRight size={17} /></Link>
-          </>}
-          {user && <>
-            <Link to={dashboardPath} tabIndex={menuOpen ? 0 : -1}>Your workspace<ArrowUpRight size={17} /></Link>
-            {user.role === 'DONOR' && <Link to="/donor" tabIndex={menuOpen ? 0 : -1}>Your listings<ArrowUpRight size={17} /></Link>}
-            {user.role === 'RECIPIENT' && <Link to="/recipient" tabIndex={menuOpen ? 0 : -1}>Find food<ArrowUpRight size={17} /></Link>}
-            {user.role === 'VOLUNTEER' && <Link to="/volunteer-workspace" tabIndex={menuOpen ? 0 : -1}>Route Hub<ArrowUpRight size={17} /></Link>}
-            {user.role === 'DONOR' && <Link to="/sponsor-dashboard" tabIndex={menuOpen ? 0 : -1}>Sponsor ESG<ArrowUpRight size={17} /></Link>}
-            {user.role === 'ADMIN' && <Link to="/admin" tabIndex={menuOpen ? 0 : -1}>Admin dashboard<ArrowUpRight size={17} /></Link>}
-            <Link to="/hunger-map" tabIndex={menuOpen ? 0 : -1}>Hunger map<ArrowUpRight size={17} /></Link>
-            {(user.role === 'VOLUNTEER' || user.role === 'ADMIN') && <Link to="/verification" tabIndex={menuOpen ? 0 : -1}>Handover<ArrowUpRight size={17} /></Link>}
-            <Link to="/reports" tabIndex={menuOpen ? 0 : -1}>Impact reports<ArrowUpRight size={17} /></Link>
-          </>}
-          <Link className="mobile-nav-cta" to={user ? dashboardPath : '/register'} tabIndex={menuOpen ? 0 : -1}>{user ? 'Open workspace' : 'Get involved'} <ArrowUpRight size={17} /></Link>
-          {user ? <button type="button" onClick={logout} tabIndex={menuOpen ? 0 : -1}>Sign out</button> : <Link to="/login" tabIndex={menuOpen ? 0 : -1}>Sign in <ArrowUpRight size={17} /></Link>}
-        </nav>
-        <p>Good food deserves a good home.</p>
-      </div>
-    </header>
+      </header>
+
+      {user && mobileOpen && (
+        <>
+          <div className="nav-scrim no-print" onClick={() => setMobileOpen(false)} aria-hidden="true" />
+          <div className="mobile-drawer no-print" role="dialog" aria-label="Navigation menu" aria-modal="true">
+            <div className="mobile-account">
+              <span className="nav-avatar" aria-hidden="true">{getInitials(user.name)}</span>
+              <div>
+                <div className="nav-user-panel-name">{user.name}</div>
+                <div className="nav-user-panel-org">{organization ? organization.name : user.role}</div>
+              </div>
+              {organization && <StatusBadge status={organization.verificationStatus} />}
+            </div>
+            <nav className="mobile-nav-grid" aria-label="Mobile navigation">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  className={({ isActive }) => `mobile-nav-link${isActive ? ' active' : ''}`}
+                  to={item.to}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <Icon name={item.icon} size={17} />
+                  {item.label}
+                </NavLink>
+              ))}
+              <NavLink
+                className={({ isActive }) => `mobile-nav-link${isActive ? ' active' : ''}`}
+                to="/notifications"
+                onClick={() => setMobileOpen(false)}
+              >
+                <Icon name="bell" size={17} />
+                Alerts
+                {unreadCount > 0 && <span className="nav-menu-count">{unreadCount}</span>}
+              </NavLink>
+            </nav>
+            <div className="mobile-drawer-foot">
+              <button type="button" className="fb-btn fb-btn-outline fb-btn-block" onClick={handleLogout}>
+                <Icon name="logout" size={16} />
+                Sign out
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+    </>
   );
 }

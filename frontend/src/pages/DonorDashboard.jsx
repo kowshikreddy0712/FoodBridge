@@ -1,297 +1,604 @@
-import React, { useState, useEffect } from 'react';
-import api from '../services/api';
-import { Package, Plus, AlertTriangle, CheckCircle, Clock, Sparkles } from 'lucide-react';
-import { andhraPradeshDistricts } from '../data/andhraPradeshDistricts';
-import DemoModeNotice from '../components/DemoModeNotice';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import api, { extractErrorMessage } from '../api/client';
+import ConfirmDialog from '../components/ConfirmDialog';
+import Icon from '../components/Icon';
+import OrganizationVerificationBanner from '../components/OrganizationVerificationBanner';
+import PageHeader from '../components/PageHeader';
+import StatusBadge from '../components/StatusBadge';
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
+import { FALLBACK_FOOD_IMAGE, formatCountdown, getFoodImage } from '../utils/foodMedia';
+
+const toLocalInput = (date) => {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+
+const TIMELINE_STEPS = ['RESERVED', 'PICKUP_CONFIRMED', 'COLLECTED', 'VERIFIED'];
 
 export default function DonorDashboard() {
+  const navigate = useNavigate();
+  const { organization } = useAuth();
+  const { showToast } = useToast();
   const [listings, setListings] = useState([]);
   const [reservations, setReservations] = useState([]);
+  const [volunteers, setVolunteers] = useState([]);
+  const [impact, setImpact] = useState(null);
+  const [selectedVol, setSelectedVol] = useState({});
   const [loading, setLoading] = useState(true);
-  const [showModal, setShowModal] = useState(false);
-  const [formData, setFormData] = useState({
+  const [showForm, setShowForm] = useState(false);
+  const [tab, setTab] = useState('ACTIVE');
+  const [cancelTarget, setCancelTarget] = useState(null);
+  const [allocationPlan, setAllocationPlan] = useState(null);
+  const [nowMs, setNowMs] = useState(Date.now());
+
+  const now = new Date();
+  const [form, setForm] = useState({
     title: '',
-    category: '',
-    quantity: '',
-    unit: 'KG',
-    expiryAt: '',
-    storageNotes: '',
+    category: 'Prepared Meals',
+    quantity: '15',
+    unit: 'PORTION',
+    preparedAt: toLocalInput(new Date(now.getTime() - 3600000)),
+    expiryAt: toLocalInput(new Date(now.getTime() + 6 * 3600000)),
+    storageNotes: 'Keep refrigerated at 4C or hot above 60C',
     allergenStatus: 'NONE_DECLARED',
-    allergens: '',
-    pickupArea: '',
-    pickupDistrict: '',
+    allergensText: '',
+    pickupArea: organization?.serviceArea || 'Downtown',
     pickupAddress: '',
-    donorAttested: true,
-    publishNow: true
+    photoUrl: '',
+    attestationAccepted: false
   });
 
-  const fetchListings = async () => {
+  const loadData = async () => {
     try {
-      const res = await api.get('/listings/mine?size=50');
-      setListings(res.data.items || []);
+      const [listRes, resRes, volRes, repRes] = await Promise.all([
+        api.get('/listings', { params: { mine: true, size: 50 } }),
+        api.get('/reservations'),
+        api.get('/volunteers'),
+        api.get('/reports/impact')
+      ]);
+      setListings(listRes.data.content || []);
+      setReservations(resRes.data || []);
+      setVolunteers(volRes.data || []);
+      setImpact(repRes.data);
     } catch (err) {
-      console.error('Failed to load listings', err);
+      showToast(extractErrorMessage(err), 'error');
     } finally {
       setLoading(false);
     }
   };
 
-  const fetchReservations = async () => {
-    try {
-      const res = await api.get('/reservations/mine?size=50');
-      setReservations(res.data.items || []);
-    } catch (err) {
-      console.error('Failed to load donor reservation history', err);
-    }
-  };
-
   useEffect(() => {
-    fetchListings();
-    fetchReservations();
-    const refresh = window.setInterval(() => {
-      fetchListings();
-      fetchReservations();
-    }, 12000);
-    return () => window.clearInterval(refresh);
+    loadData();
+    const timer = setInterval(() => setNowMs(Date.now()), 30000);
+    return () => clearInterval(timer);
   }, []);
 
   const handleCreate = async (e) => {
     e.preventDefault();
     try {
       await api.post('/listings', {
-        ...formData,
-        quantity: parseFloat(formData.quantity),
-        expiryAt: new Date(formData.expiryAt).toISOString()
+        title: form.title,
+        category: form.category,
+        quantity: Number(form.quantity),
+        unit: form.unit,
+        preparedAt: new Date(form.preparedAt).toISOString(),
+        expiryAt: new Date(form.expiryAt).toISOString(),
+        storageNotes: form.storageNotes,
+        allergenStatus: form.allergenStatus,
+        allergens: form.allergenStatus === 'DECLARED'
+          ? form.allergensText.split(',').map((s) => s.trim()).filter(Boolean)
+          : [],
+        pickupArea: form.pickupArea,
+        pickupAddress: form.pickupAddress,
+        photoUrl: form.photoUrl || null,
+        attestationAccepted: form.attestationAccepted,
+        publish: true
       });
-      setShowModal(false);
-      fetchListings();
+      showToast('Surplus food listing published.');
+      setShowForm(false);
+      setForm({ ...form, title: '', photoUrl: '', attestationAccepted: false });
+      loadData();
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to create listing');
+      showToast(extractErrorMessage(err), 'error');
     }
   };
 
+  const handleConfirmCancel = async () => {
+    if (!cancelTarget) return;
+    try {
+      await api.post(`/listings/${cancelTarget.id}/cancel`);
+      showToast(`Cancelled "${cancelTarget.title}".`);
+      setCancelTarget(null);
+      loadData();
+    } catch (err) {
+      showToast(extractErrorMessage(err), 'error');
+    }
+  };
+
+  const handleConfirmSlot = async (resId) => {
+    try {
+      await api.patch(`/reservations/${resId}/pickup-slot`, {
+        action: 'CONFIRM',
+        volunteerId: selectedVol[resId] ? Number(selectedVol[resId]) : null
+      });
+      showToast('Pickup slot confirmed.');
+      loadData();
+    } catch (err) {
+      showToast(extractErrorMessage(err), 'error');
+    }
+  };
+
+  const handleLoadSplitPlan = async (listingId) => {
+    try {
+      const res = await api.get(`/listings/${listingId}/allocation-recommendations`);
+      setAllocationPlan(res.data);
+    } catch (err) {
+      showToast(extractErrorMessage(err), 'error');
+    }
+  };
+
+  const isApproved = organization?.verificationStatus === 'APPROVED';
+  const filteredListings = listings.filter((l) =>
+    tab === 'ACTIVE'
+      ? l.status === 'AVAILABLE' || l.status === 'DRAFT'
+      : l.status === 'EXPIRED' || l.status === 'CANCELLED'
+  );
+  const activeCount = listings.filter((l) => l.status === 'AVAILABLE' || l.status === 'DRAFT').length;
+  const archiveCount = listings.filter((l) => l.status === 'EXPIRED' || l.status === 'CANCELLED').length;
+  const activeResCount = reservations.filter((r) => ['RESERVED', 'PICKUP_CONFIRMED', 'COLLECTED'].includes(r.status)).length;
+
   return (
-    <div className="app-dashboard donor-dashboard max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <DemoModeNotice />
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">Donor Hub</h1>
-          <p className="text-slate-400 mt-1">Manage surplus food listings and guarantee safe community handover</p>
-        </div>
-        <button
-          onClick={() => setShowModal(true)}
-          className="flex items-center space-x-2 bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 px-5 py-2.5 rounded-xl font-bold hover:from-emerald-300 hover:to-teal-300 shadow-lg shadow-emerald-500/20 transition transform active:scale-95"
-        >
-          <Plus className="h-5 w-5" />
-          <span>New Surplus Listing</span>
-        </button>
-      </div>
+    <div className="fb-page">
+      <div className="fb-container">
+        <OrganizationVerificationBanner />
 
-      <section className="glass-card rounded-2xl border border-slate-700/50 overflow-hidden">
-        <div className="px-6 py-5 border-b border-slate-700/50 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white">Orders and delivery progress</h2>
-          <span className="text-xs text-slate-400">{reservations.length} records · refreshes automatically</span>
-        </div>
-        {reservations.length === 0 ? (
-          <p className="p-6 text-sm text-slate-400">Recipient reservations and demo deliveries will appear here.</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-700/50">
-              <thead><tr>{['Listing','Quantity','Status','Order date','Pickup time'].map(label => <th key={label} className="px-6 py-3 text-left text-xs text-slate-400 uppercase">{label}</th>)}</tr></thead>
-              <tbody className="divide-y divide-slate-700/40">
-                {reservations.map(reservation => (
-                  <tr key={reservation.id}>
-                    <td className="px-6 py-4 text-sm font-bold text-white">{reservation.listingTitle?.replace(/^\[DEMO\]\s*/, '')}</td>
-                    <td className="px-6 py-4 text-sm text-slate-300">{reservation.requestedQty} {reservation.unit}</td>
-                    <td className="px-6 py-4"><span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-300">{reservation.status.replaceAll('_', ' ')}</span></td>
-                    <td className="px-6 py-4 text-sm text-slate-400">{new Date(reservation.createdAt).toLocaleDateString()}</td>
-                    <td className="px-6 py-4 text-sm text-slate-400">{reservation.pickupSlotAt ? new Date(reservation.pickupSlotAt).toLocaleString() : 'Awaiting schedule'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <PageHeader
+          eyebrow="Donor Studio"
+          icon="leaf"
+          title={organization?.name || 'Your Kitchen'}
+          lead="Publish surplus food, confirm pickup slots, and track every handover to verified impact."
+          actions={
+            <button
+              className="fb-btn fb-btn-primary"
+              disabled={!isApproved}
+              onClick={() => setShowForm(!showForm)}
+            >
+              <Icon name={showForm ? 'x' : 'plus'} size={16} />
+              {showForm ? 'Close Form' : 'Donate Surplus Food'}
+            </button>
+          }
+        />
+
+        <div className="stat-grid">
+          <div className="stat-card">
+            <span className="stat-icon tone-brand"><Icon name="package" size={18} /></span>
+            <div className="stat-copy">
+              <div className="stat-label">Active Listings</div>
+              <div className="stat-value">{listings.filter((l) => l.status === 'AVAILABLE').length}</div>
+            </div>
           </div>
-        )}
-      </section>
-
-      {/* Listings Table Card */}
-      <div className="glass-card rounded-2xl overflow-hidden border border-slate-700/50 shadow-2xl">
-        <div className="px-6 py-5 border-b border-slate-700/50 bg-slate-800/40 flex items-center justify-between">
-          <h3 className="text-lg font-bold text-white">Your food listings and history</h3>
-          <span className="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold border border-emerald-500/30">
-            {listings.length} Listings
-          </span>
-        </div>
-        {loading ? (
-          <div className="p-12 text-center text-slate-400">Loading surplus inventory...</div>
-        ) : listings.length === 0 ? (
-          <div className="p-12 text-center text-slate-400">No surplus listings created yet. Click 'New Surplus Listing' to get started.</div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-700/50">
-              <thead className="bg-slate-900/50">
-                <tr>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Title / Category</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Quantity</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Expiry Deadline</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Area</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-700/40 bg-slate-800/20">
-                {listings.map(l => (
-                  <tr key={l.id} className="hover:bg-slate-800/50 transition">
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-bold text-white">{l.title.replace(/^\[DEMO\]\s*/, '')}</div>
-                      <div className="text-xs text-slate-400">{l.category}</div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-200 font-semibold">
-                      {l.quantity} {l.unit} <span className="text-xs text-emerald-400 font-normal">(Res: {l.reservedQty})</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`px-3 py-1 inline-flex text-xs font-bold rounded-full ${
-                        l.status === 'AVAILABLE' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-700 text-slate-300'
-                      }`}>
-                        {l.status}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-300 flex items-center space-x-1.5 pt-5">
-                      <Clock className="h-4 w-4 text-amber-400" />
-                      <span>{new Date(l.expiryAt).toLocaleString()}</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-300">
-                      {l.pickupDistrict ? `${l.pickupDistrict} · ` : ''}{l.pickupArea || 'Andhra Pradesh'}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="stat-card">
+            <span className="stat-icon tone-info"><Icon name="clock" size={18} /></span>
+            <div className="stat-copy">
+              <div className="stat-label">Active Reservations</div>
+              <div className="stat-value">{activeResCount}</div>
+            </div>
           </div>
-        )}
-      </div>
-
-      {/* Modal for Creating Listing */}
-      {showModal && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="glass-card rounded-2xl max-w-lg w-full p-8 shadow-2xl border border-slate-700">
-            <h3 className="text-xl font-bold text-white mb-4">Create Surplus Food Listing</h3>
-            <form onSubmit={handleCreate} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">Title</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.title}
-                  onChange={e => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-                  placeholder="Fresh Sourdough Bread & Pastries"
-                />
+          <div className="stat-card">
+            <span className="stat-icon tone-success"><Icon name="shield" size={18} /></span>
+            <div className="stat-copy">
+              <div className="stat-label">Verified Handovers</div>
+              <div className="stat-value">{impact?.summary?.verifiedDonationsCount ?? 0}</div>
+            </div>
+          </div>
+          <div className="stat-card">
+            <span className="stat-icon tone-accent"><Icon name="activity" size={18} /></span>
+            <div className="stat-copy">
+              <div className="stat-label">Avg Collection Time</div>
+              <div className="stat-value">
+                {impact?.summary?.averageTimeToCollectionMinutes != null
+                  ? `${impact.summary.averageTimeToCollectionMinutes.toFixed(0)}m`
+                  : '—'}
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">Category</label>
+            </div>
+          </div>
+        </div>
+
+        {showForm && (
+          <section className="panel form-panel">
+            <div className="panel-head">
+              <div>
+                <div className="fb-eyebrow">New surplus listing</div>
+                <h2 className="panel-title">Publish Surplus Food Listing</h2>
+              </div>
+              <button type="button" className="icon-btn" onClick={() => setShowForm(false)} aria-label="Close form">
+                <Icon name="x" size={17} />
+              </button>
+            </div>
+            <form onSubmit={handleCreate} className="form-stack">
+              <div className="fb-grid-3">
+                <div className="fb-field" style={{ gridColumn: 'span 2' }}>
+                  <label className="fb-label">Food Title *</label>
                   <input
-                    type="text"
+                    className="fb-input"
                     required
-                    value={formData.category}
-                    onChange={e => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-                    placeholder="Bakery"
+                    placeholder="e.g., Warm Vegetable Biryani Trays"
+                    value={form.title}
+                    onChange={(e) => setForm({ ...form, title: e.target.value })}
                   />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">Unit</label>
-                  <select
-                    value={formData.unit}
-                    onChange={e => setFormData({ ...formData, unit: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-                  >
-                    <option value="KG">KG</option>
-                    <option value="PORTION">Portion</option>
-                    <option value="L">Litres</option>
-                    <option value="PIECE">Pieces</option>
+                <div className="fb-field">
+                  <label className="fb-label">Category *</label>
+                  <select className="fb-select" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+                    <option>Prepared Meals</option>
+                    <option>Bakery</option>
+                    <option>Fresh Produce</option>
+                    <option>Dairy & Chilled</option>
+                    <option>Packaged Dry Goods</option>
                   </select>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">Quantity</label>
+
+              <div className="fb-grid-4">
+                <div className="fb-field">
+                  <label className="fb-label">Quantity *</label>
                   <input
                     type="number"
                     step="0.001"
+                    min="0.001"
+                    className="fb-input"
                     required
-                    value={formData.quantity}
-                    onChange={e => setFormData({ ...formData, quantity: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-                    placeholder="25.0"
+                    value={form.quantity}
+                    onChange={(e) => setForm({ ...form, quantity: e.target.value })}
                   />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-1">Pickup Deadline</label>
+                <div className="fb-field">
+                  <label className="fb-label">Unit *</label>
+                  <select className="fb-select" value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })}>
+                    <option value="PORTION">PORTION</option>
+                    <option value="KG">KG</option>
+                    <option value="G">G</option>
+                    <option value="L">L</option>
+                    <option value="ML">ML</option>
+                    <option value="PIECE">PIECE</option>
+                  </select>
+                </div>
+                <div className="fb-field">
+                  <label className="fb-label">Prepared Time *</label>
                   <input
                     type="datetime-local"
+                    className="fb-input"
                     required
-                    value={formData.expiryAt}
-                    onChange={e => setFormData({ ...formData, expiryAt: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+                    value={form.preparedAt}
+                    onChange={(e) => setForm({ ...form, preparedAt: e.target.value })}
+                  />
+                </div>
+                <div className="fb-field">
+                  <label className="fb-label">Pickup Deadline *</label>
+                  <input
+                    type="datetime-local"
+                    className="fb-input"
+                    required
+                    value={form.expiryAt}
+                    onChange={(e) => setForm({ ...form, expiryAt: e.target.value })}
                   />
                 </div>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">District</label>
-                <select
-                  required
-                  value={formData.pickupDistrict}
-                  onChange={e => setFormData({ ...formData, pickupDistrict: e.target.value })}
-                  className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-                >
-                  <option value="">Select an Andhra Pradesh district</option>
-                  {andhraPradeshDistricts.map(district => <option key={district} value={district}>{district}</option>)}
-                </select>
-                <p className="mt-1 text-xs text-slate-400">This district is used to match your available food with reported local needs.</p>
+
+              <div className="fb-grid-3">
+                <div className="fb-field">
+                  <label className="fb-label">Allergen Status *</label>
+                  <select className="fb-select" value={form.allergenStatus} onChange={(e) => setForm({ ...form, allergenStatus: e.target.value })}>
+                    <option value="NONE_DECLARED">None Declared</option>
+                    <option value="DECLARED">Declared (Specify)</option>
+                    <option value="UNKNOWN">Unknown</option>
+                  </select>
+                </div>
+                <div className="fb-field">
+                  <label className="fb-label">Pickup Area *</label>
+                  <input className="fb-input" required value={form.pickupArea} onChange={(e) => setForm({ ...form, pickupArea: e.target.value })} />
+                </div>
+                <div className="fb-field">
+                  <label className="fb-label">Food Photo URL (optional)</label>
+                  <input
+                    className="fb-input"
+                    placeholder="https://... (auto-matched if blank)"
+                    value={form.photoUrl}
+                    onChange={(e) => setForm({ ...form, photoUrl: e.target.value })}
+                  />
+                </div>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">Pickup Area / Region in AP</label>
+
+              {form.allergenStatus === 'DECLARED' && (
+                <div className="fb-field">
+                  <label className="fb-label">Allergens (comma-separated) *</label>
+                  <input
+                    className="fb-input"
+                    required
+                    placeholder="e.g., Gluten, Dairy, Nuts"
+                    value={form.allergensText}
+                    onChange={(e) => setForm({ ...form, allergensText: e.target.value })}
+                  />
+                </div>
+              )}
+
+              <div className="fb-grid-2">
+                <div className="fb-field">
+                  <label className="fb-label">Pickup Address *</label>
+                  <input
+                    className="fb-input"
+                    required
+                    placeholder="Street address & loading instructions"
+                    value={form.pickupAddress}
+                    onChange={(e) => setForm({ ...form, pickupAddress: e.target.value })}
+                  />
+                </div>
+                <div className="fb-field">
+                  <label className="fb-label">Storage & Handling Notes *</label>
+                  <input
+                    className="fb-input"
+                    required
+                    value={form.storageNotes}
+                    onChange={(e) => setForm({ ...form, storageNotes: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <label className="checkbox-row attest-box">
                 <input
-                  type="text"
-                  required
-                  value={formData.pickupArea}
-                  onChange={e => setFormData({ ...formData, pickupArea: e.target.value })}
-                  className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-                  placeholder="Vijayawada Central / Benz Circle"
+                  type="checkbox"
+                  checked={form.attestationAccepted}
+                  onChange={(e) => setForm({ ...form, attestationAccepted: e.target.checked })}
                 />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">Allergen Status</label>
-                <select
-                  value={formData.allergenStatus}
-                  onChange={e => setFormData({ ...formData, allergenStatus: e.target.value })}
-                  className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-                >
-                  <option value="NONE_DECLARED">None Declared</option>
-                  <option value="DECLARED">Declared</option>
-                  <option value="UNKNOWN">Unknown</option>
-                </select>
-              </div>
-              <div className="flex justify-end space-x-3 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-700 transition"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 rounded-xl text-sm font-bold hover:from-emerald-300 hover:to-teal-300 shadow-lg shadow-emerald-500/20 transition"
-                >
+                <span>
+                  I attest that preparation time, storage notes, and allergen disclosures are accurate. FoodBridge does not certify food safety; recipients inspect food at collection.
+                </span>
+              </label>
+
+              <div className="form-actions">
+                <button className="fb-btn fb-btn-outline" type="button" onClick={() => setShowForm(false)}>Cancel</button>
+                <button className="fb-btn fb-btn-primary" type="submit">
+                  <Icon name="send" size={15} />
                   Publish Listing
                 </button>
               </div>
             </form>
+          </section>
+        )}
+
+        <div className="section-bar">
+          <div>
+            <div className="fb-eyebrow">Inventory</div>
+            <h2 className="section-h2">Your Surplus Donations</h2>
+          </div>
+          <div className="segmented">
+            <button
+              className={`segmented-btn${tab === 'ACTIVE' ? ' active' : ''}`}
+              onClick={() => setTab('ACTIVE')}
+            >
+              Active <span className="segmented-count">{activeCount}</span>
+            </button>
+            <button
+              className={`segmented-btn${tab === 'ARCHIVE' ? ' active' : ''}`}
+              onClick={() => setTab('ARCHIVE')}
+            >
+              Expired &amp; Cancelled <span className="segmented-count">{archiveCount}</span>
+            </button>
           </div>
         </div>
-      )}
+
+        {loading ? (
+          <div className="fb-grid-3 section-gap">
+            {[1, 2, 3].map((n) => <div key={n} className="fb-skeleton" style={{ height: 300 }} />)}
+          </div>
+        ) : filteredListings.length > 0 ? (
+          <div className="fb-grid-3 section-gap">
+            {filteredListings.map((l) => (
+              <article key={l.id} className="fb-card fb-card-hover listing-card">
+                <div className="listing-media">
+                  <img
+                    className="fb-food-img"
+                    src={getFoodImage(l.photoUrl, l.category)}
+                    alt={l.title}
+                    onError={(e) => { e.currentTarget.src = FALLBACK_FOOD_IMAGE; }}
+                  />
+                  <div className="listing-media-badges">
+                    <StatusBadge status={l.status} />
+                    <StatusBadge status={l.urgencyLevel} />
+                  </div>
+                </div>
+                <div className="fb-card-body">
+                  <h3 className="listing-title">{l.title}</h3>
+                  <div className="listing-meta">
+                    <Icon name="package" size={14} />
+                    {l.availableQty} / {l.quantity} {l.unit} remaining
+                    <span className="dot-sep">·</span>
+                    <Icon name="mapPin" size={14} /> {l.pickupArea}
+                  </div>
+                  <div className="listing-foot">
+                    <span className="listing-countdown"><Icon name="clock" size={14} /> {formatCountdown(l.expiryAt, nowMs)}</span>
+                    <div className="listing-actions">
+                      <button
+                        className="fb-btn fb-btn-outline fb-btn-sm"
+                        onClick={async () => {
+                          try {
+                            const res = await api.get(`/listings/${l.id}/passport`);
+                            navigate(`/passport/${res.data.reference}`);
+                          } catch (err) {
+                            showToast(extractErrorMessage(err), 'error');
+                          }
+                        }}
+                      >
+                        <Icon name="qr" size={14} />
+                        Passport
+                      </button>
+                      {(l.status === 'AVAILABLE' || l.status === 'DRAFT') && (
+                        <>
+                          {l.status === 'AVAILABLE' && l.availableQty > 0 && (
+                            <button
+                              className="fb-btn fb-btn-outline fb-btn-sm"
+                              onClick={() => handleLoadSplitPlan(l.id)}
+                            >
+                              <Icon name="layers" size={14} />
+                              Split Plan
+                            </button>
+                          )}
+                          <button
+                            className="fb-btn fb-btn-danger fb-btn-sm"
+                            onClick={() => setCancelTarget(l)}
+                          >
+                            Cancel
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state section-gap">
+            <span className="empty-icon"><Icon name="inbox" size={24} /></span>
+            <div className="empty-title">No {tab === 'ACTIVE' ? 'active' : 'archived'} listings yet</div>
+            <p className="empty-text">
+              {tab === 'ACTIVE'
+                ? 'Publish your first surplus listing to start matching with verified community kitchens.'
+                : 'Expired and cancelled listings will appear here for your records.'}
+            </p>
+            {tab === 'ACTIVE' && isApproved && (
+              <button className="fb-btn fb-btn-primary fb-btn-sm" onClick={() => setShowForm(true)}>
+                <Icon name="plus" size={15} /> Donate Surplus Food
+              </button>
+            )}
+          </div>
+        )}
+
+        {allocationPlan && (
+          <section className="panel highlight-panel section-gap">
+            <div className="panel-head">
+              <div>
+                <div className="fb-eyebrow">Intelligent Donation Splitting</div>
+                <h3 className="panel-title">
+                  Allocation Plan for &ldquo;{allocationPlan.listingTitle}&rdquo; ({allocationPlan.availableQty} {allocationPlan.unit})
+                </h3>
+              </div>
+              <button className="icon-btn" onClick={() => setAllocationPlan(null)} aria-label="Close allocation plan">
+                <Icon name="x" size={17} />
+              </button>
+            </div>
+            <p className="panel-note">{allocationPlan.note}</p>
+            {allocationPlan.recommendations.length > 0 ? (
+              <div className="stack-sm">
+                {allocationPlan.recommendations.map((rec) => (
+                  <div key={rec.requestId} className="list-row">
+                    <div className="list-row-main">
+                      <strong>{rec.recipientOrgName}</strong> — {rec.requestTitle}
+                      <div className="list-row-sub">Unmet demand: {rec.unmetDemandQty} {rec.unit}</div>
+                    </div>
+                    <div className="list-row-side">
+                      <StatusBadge status={rec.feasibilityStatus} />
+                      <strong className="allocate-qty">Allocate {rec.proposedQty} {rec.unit}</strong>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="panel-note">No feasible matching NGO requests found for this listing right now.</div>
+            )}
+            {allocationPlan.excluded.length > 0 && (
+              <div className="panel-footnote">
+                <strong>Excluded:</strong>{' '}
+                {allocationPlan.excluded.map((e) => `${e.recipientOrgName} (${e.reason})`).join(' · ')}
+              </div>
+            )}
+          </section>
+        )}
+
+        <div className="section-bar">
+          <div>
+            <div className="fb-eyebrow">Logistics</div>
+            <h2 className="section-h2">Incoming Reservations &amp; Handover Tracking</h2>
+          </div>
+        </div>
+
+        <div className="stack">
+          {reservations.map((r) => {
+            const currentIdx = TIMELINE_STEPS.indexOf(r.status);
+            return (
+              <article key={r.id} className="fb-card reservation-card">
+                <div className="fb-card-body reservation-body">
+                  <div className="reservation-main">
+                    <div className="reservation-head">
+                      <strong>{r.listingTitle}</strong>
+                      <StatusBadge status={r.status} />
+                    </div>
+                    <div className="reservation-meta">
+                      Recipient: <strong>{r.recipientOrgName}</strong> · Reserved: <strong>{r.requestedQty} {r.unit}</strong>
+                      {r.pickupScheduledAt && ` · Slot: ${new Date(r.pickupScheduledAt).toLocaleString()}`}
+                    </div>
+                    <div className="fb-timeline">
+                      {TIMELINE_STEPS.map((step, idx) => (
+                        <span
+                          key={step}
+                          className={`fb-step ${idx < currentIdx ? 'done' : idx === currentIdx ? 'current' : ''}`}
+                        >
+                          {step.replaceAll('_', ' ')}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="reservation-actions">
+                    {r.pickupStatus === 'PROPOSED' && (
+                      <>
+                        <select
+                          className="fb-select compact-select"
+                          value={selectedVol[r.id] || ''}
+                          onChange={(e) => setSelectedVol({ ...selectedVol, [r.id]: e.target.value })}
+                        >
+                          <option value="">Self-pickup (no volunteer)</option>
+                          {volunteers.map((v) => (
+                            <option key={v.id} value={v.id}>{v.name}</option>
+                          ))}
+                        </select>
+                        <button className="fb-btn fb-btn-primary fb-btn-sm" onClick={() => handleConfirmSlot(r.id)}>
+                          Confirm Slot
+                        </button>
+                      </>
+                    )}
+                    {r.pickupId && ['COLLECTED', 'DISPUTED', 'VERIFIED'].includes(r.status) && (
+                      <Link className="fb-btn fb-btn-accent fb-btn-sm" to={`/pickups/${r.pickupId}/verify`}>
+                        <Icon name="shield" size={14} />
+                        {r.status === 'VERIFIED' ? 'View Verification' : 'Verify Handover'}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+          {reservations.length === 0 && (
+            <div className="empty-state">
+              <span className="empty-icon"><Icon name="truck" size={24} /></span>
+              <div className="empty-title">No reservations received yet</div>
+              <p className="empty-text">When a community kitchen reserves your surplus, pickup coordination and handover tracking will appear here.</p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <ConfirmDialog
+        open={Boolean(cancelTarget)}
+        title="Cancel surplus listing?"
+        message={`Cancelling "${cancelTarget?.title}" will release any uncollected reservations. This action cannot be undone.`}
+        confirmLabel="Yes, Cancel Listing"
+        danger
+        onConfirm={handleConfirmCancel}
+        onCancel={() => setCancelTarget(null)}
+      />
     </div>
   );
 }

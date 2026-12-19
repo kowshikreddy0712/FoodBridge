@@ -1,0 +1,2102 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 5
+/Kids [ 4 0 R 12 0 R 14 0 R 16 0 R 18 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Contents 5 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 6776
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 57.02362 764.7008 cm
+q
+0.066700 0.066700 0.066700 rg
+BT 1 0 0 1 0 5 Tm /F2 18 Tf 23 TL (1. FoodBridge \226 Food Redistribution Platform) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 719.7008 cm
+q
+0.133300 0.133300 0.133300 RG
+.5 w
+0.941200 0.941200 0.941200 rg
+n -7 5 495.2283 38 re B*
+Q
+q
+BT 1 0 0 1 0 27.5 Tm 12 TL /F2 8.5 Tf 0.066700 0.066700 0.066700 rg (Tagline:) Tj /F1 8.5 Tf ( Turn surplus food into timely, traceable community support.) Tj  T* /F2 8.5 Tf (Domain:) Tj /F1 8.5 Tf ( Food security \177 food waste reduction \177 donation logistics) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 694.7008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (A. Project overview) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 639.9008 cm
+q
+BT 1 0 0 1 0 40.1 Tm 12.2 TL /F2 8.7 Tf 0.102000 0.102000 0.102000 rg (Problem statement:) Tj /F1 8.7 Tf ( Restaurants, supermarkets, caterers and event venues can have safe surplus food near the end of a) Tj T* (service window. NGOs and community kitchens may need food but often learn about availability too late. Informal calls and) Tj T* (messaging create uncertainty about quantity, pickup time, food safety information and whether a donation was actually) Tj T* (collected.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 585.1008 cm
+q
+BT 1 0 0 1 0 40.1 Tm 12.2 TL /F2 8.7 Tf 0.102000 0.102000 0.102000 rg (Client scenario:) Tj /F1 8.7 Tf ( A regional food-rescue network asks the team to build a platform connecting food donors with verified) Tj T* (recipient organizations. The client needs a reliable listing-to-pickup workflow, expiry-aware prioritization and evidence that a) Tj T* (handover occurred. The platform must not imply that a listing is safe merely because it exists; donors remain responsible for) Tj T* (accurate food information and recipients must inspect food at collection.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 566.1008 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Target users and responsibilities) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 495.1008 cm
+q
+0.066700 0.066700 0.066700 rg
+n 0 68 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 51 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 34 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 17 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 55 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Role) Tj T* ET
+Q
+Q
+q
+1 0 0 1 124.0551 55 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Responsibilities) Tj T* ET
+Q
+Q
+0.000000 0.000000 0.000000 rg
+q
+1 0 0 1 5 38 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Donor) Tj T* ET
+Q
+Q
+q
+1 0 0 1 124.0551 38 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Restaurant, supermarket or caterer; creates and manages surplus listings, confirms handover.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 21 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Recipient organization) Tj T* ET
+Q
+Q
+q
+1 0 0 1 124.0551 21 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (NGO or community kitchen; discovers suitable listings, reserves quantities and confirms receipt.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Volunteer / driver) Tj T* ET
+Q
+Q
+q
+1 0 0 1 124.0551 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Accepts assigned pickups, updates collection progress and uploads proof of handover.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0.780400 0.780400 0.780400 RG
+.35 w
+n 0 68 m 493.2283 68 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 68 l S
+n 493.2283 0 m 493.2283 68 l S
+n 0 51 m 493.2283 51 l S
+n 0 34 m 493.2283 34 l S
+n 0 17 m 493.2283 17 l S
+n 119.0551 0 m 119.0551 68 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 476.1008 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Business objectives) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 457.9008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Reduce avoidable disposal by making surplus visible to eligible recipients.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 439.7008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Improve the speed and reliability of matching, reservation and pickup.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 421.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Create an auditable record of listed, reserved, collected and redistributed quantities.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 403.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Provide evidence-based SDG indicators without equating listed food with food actually delivered.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 378.3008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (B. SDG alignment and measurable contribution) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 321.3008 cm
+q
+0.066700 0.066700 0.066700 rg
+n 0 52 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 35 493.2283 -35 re f*
+1.000000 1.000000 1.000000 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 39 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (SDG mapping) Tj T* ET
+Q
+Q
+q
+1 0 0 1 141.063 39 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Product functionality) Tj T* ET
+Q
+Q
+q
+1 0 0 1 316.811 39 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Measurable indicator / report) Tj T* ET
+Q
+Q
+0.000000 0.000000 0.000000 rg
+q
+1 0 0 1 5 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 19.8 Tm /F1 7.2 Tf 9 TL (SDG 2 \226 Zero Hunger; SDG 12 \226) Tj T* (Responsible Consumption and) Tj T* (Production) Tj T* ET
+Q
+Q
+q
+1 0 0 1 141.063 13 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (Workflow features directly capture the activity) Tj T* (described in this case study.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 316.811 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 19.8 Tm /F1 7.2 Tf 9 TL (Report actual platform records by date, status and) Tj T* (category; distinguish submitted, approved and) Tj T* (verified events.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0.780400 0.780400 0.780400 RG
+.35 w
+n 0 52 m 493.2283 52 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 52 l S
+n 493.2283 0 m 493.2283 52 l S
+n 0 35 m 493.2283 35 l S
+n 136.063 0 m 136.063 52 l S
+n 311.811 0 m 311.811 52 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 292.3008 cm
+q
+0.133300 0.133300 0.133300 RG
+.5 w
+0.941200 0.941200 0.941200 rg
+n -7 -7 495.2283 38 re B*
+Q
+q
+0.066700 0.066700 0.066700 rg
+BT 1 0 0 1 0 15.5 Tm /F1 8.5 Tf 12 TL (Measurement rule: report counts and quantities from recorded events. Do not claim societal or environmental outcomes from) Tj T* (application activity alone. Document assumptions for any estimate.) Tj T* ET
+Q
+Q
+ 
+
+endstream
+endobj
+6 0 obj
+<<
+/F1 7 0 R
+/F2 8 0 R
+/F3 9 0 R
+/F4 10 0 R
+/F5 11 0 R
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/BaseFont /Helvetica-BoldOblique
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+10 0 obj
+<<
+/BaseFont /Symbol
+/Name /F4
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+11 0 obj
+<<
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+/Name /F5
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+12 0 obj
+<<
+/Contents 13 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+13 0 obj
+<<
+/Length 10101
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 57.02362 771.7008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (C. Functional requirements and business workflows) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 566.7008 cm
+q
+0.066700 0.066700 0.066700 rg
+n 0 200 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 183 493.2283 -35 re f*
+0.968600 0.968600 0.968600 rg
+n 0 148 493.2283 -26 re f*
+1.000000 1.000000 1.000000 rg
+n 0 122 493.2283 -35 re f*
+0.968600 0.968600 0.968600 rg
+n 0 87 493.2283 -35 re f*
+1.000000 1.000000 1.000000 rg
+n 0 52 493.2283 -26 re f*
+0.968600 0.968600 0.968600 rg
+n 0 26 493.2283 -26 re f*
+1.000000 1.000000 1.000000 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 187 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Module) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 187 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Client requirement) Tj T* ET
+Q
+Q
+0.000000 0.000000 0.000000 rg
+q
+1 0 0 1 5 170 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Donor onboarding and listing) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 152 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 19.8 Tm /F1 7.2 Tf 9 TL (Verified donor profile; create listing with food name/category, quantity and unit, preparation/packed time, best-before) Tj T* -0.099159 Tw (or pickup deadline, storage notes, allergens, photo and pickup location. Listing cannot be published without mandatory) Tj T* 0 Tw (safety fields.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 135 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Discovery and reservation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 126 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (Recipients filter by distance/area, category, quantity, dietary/allergen constraints and pickup deadline. Reservation) Tj T* (checks remaining quantity atomically; prevent over-reservation.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 109 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Pickup scheduling) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 91 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 19.8 Tm /F1 7.2 Tf 9 TL (Recipient proposes a pickup slot; donor confirms or suggests another. Volunteer assignment is optional. Status flow:) Tj T* (DRAFT ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( AVAILABLE ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( RESERVED ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( PICKUP_CONFIRMED ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( COLLECTED ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( VERIFIED, with CANCELLED) Tj T* (and EXPIRED terminal paths.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 74 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Donation verification) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 56 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 19.8 Tm /F1 7.2 Tf 9 TL (Both parties confirm quantity handed over. Capture timestamp, recipient confirmation code and optional photo.) Tj T* (Mismatched quantities require a discrepancy note; only verified quantity contributes to confirmed redistribution) Tj T* (metrics.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 39 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Expiry and alerts) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 30 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (Scheduled process marks unreserved listings EXPIRED at deadline. Notify eligible recipients of new urgent listings) Tj T* (and parties of booking changes. Avoid sending repeated alerts.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 13 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Impact reporting) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (Show listed quantity, reserved quantity, verified collected quantity, expired quantity, completed pickups and average) Tj T* (time-to-collection. Label estimated meals only if an explicit, configurable conversion assumption is documented.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0.780400 0.780400 0.780400 RG
+.35 w
+n 0 200 m 493.2283 200 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 200 l S
+n 493.2283 0 m 493.2283 200 l S
+n 0 183 m 493.2283 183 l S
+n 0 148 m 493.2283 148 l S
+n 0 122 m 493.2283 122 l S
+n 0 87 m 493.2283 87 l S
+n 0 52 m 493.2283 52 l S
+n 0 26 m 493.2283 26 l S
+n 107.7165 0 m 107.7165 200 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 547.7008 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Mandatory business rules and exceptional scenarios) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 529.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 A listing must have a future pickup deadline and positive quantity.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 511.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 A reservation cannot exceed available quantity; use a transaction/locking strategy to prevent race conditions.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 480.9008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 15.7 Tm /F1 8.7 Tf 12.2 TL (\177 Only the donor can edit an available listing; after reservation, critical changes require recipient acknowledgement or) Tj T* (cancellation.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 462.7008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 A recipient can reserve only within its approved organization account; volunteers see only assigned pickups.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 444.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Expired or cancelled listings cannot be newly reserved.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 426.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 A pickup is not counted as redistributed until both parties verify it; discrepancies remain visible in reports.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 401.3008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (D. Core and advanced application scope) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 358.7008 cm
+q
+BT 1 0 0 1 0 27.9 Tm 12.2 TL /F2 8.7 Tf 0.102000 0.102000 0.102000 rg (Mandatory baseline:) Tj /F1 8.7 Tf ( JWT authentication; role-based authorization; role-specific dashboards; validated forms; searchable) Tj T* (and paginated lists; server-side filtering; status-driven workflows; notifications or in-app alerts; report filters and export; global) Tj T* (API error handling; audit timestamps. Implement the workflows specified above end to end.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 339.7008 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Optional enhancements \(only after core scope is complete\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 321.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Map-based listing discovery using a geocoding/maps API; otherwise use area/postcode filters.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 303.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Rule-based urgency score based on time-to-expiry, distance and quantity fit.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 285.1008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Email notification integration; use a mock notification adapter if credentials are unavailable.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 266.9008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 A configurable food-to-meal estimate, clearly labelled as an estimate and never used as verified impact.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 241.9008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (E. Technical requirements) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 115.9008 cm
+q
+0.066700 0.066700 0.066700 rg
+n 0 121 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 104 493.2283 -26 re f*
+0.968600 0.968600 0.968600 rg
+n 0 78 493.2283 -26 re f*
+1.000000 1.000000 1.000000 rg
+n 0 52 493.2283 -26 re f*
+0.968600 0.968600 0.968600 rg
+n 0 26 493.2283 -26 re f*
+1.000000 1.000000 1.000000 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 108 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Layer) Tj T* ET
+Q
+Q
+q
+1 0 0 1 104.2126 108 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Required technology / practice) Tj T* ET
+Q
+Q
+0.000000 0.000000 0.000000 rg
+q
+1 0 0 1 5 91 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Backend) Tj T* ET
+Q
+Q
+q
+1 0 0 1 104.2126 82 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (Java 17+; Spring Boot 3.x; Spring Web; Spring Data JPA; Hibernate; Spring Security; JWT; Bean Validation; DTOs;) Tj T* (service layer; global exception handling; transaction management.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 65 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Database) Tj T* ET
+Q
+Q
+q
+1 0 0 1 104.2126 56 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (MySQL; normalized relational schema; PK/FK constraints; unique constraints; indexes for common filters;) Tj T* (created/updated timestamps.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 39 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Frontend) Tj T* ET
+Q
+Q
+q
+1 0 0 1 104.2126 30 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (React; functional components and Hooks; React Router; Axios; Bootstrap or Material UI; Recharts or Chart.js;) Tj T* (responsive and accessible forms.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 13 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Engineering) Tj T* ET
+Q
+Q
+q
+1 0 0 1 104.2126 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (Git branches and pull requests; environment-based configuration; API documentation \(OpenAPI/Swagger\); Postman) Tj T* (collection; structured logs; no secrets committed to Git.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0.780400 0.780400 0.780400 RG
+.35 w
+n 0 121 m 493.2283 121 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 121 l S
+n 493.2283 0 m 493.2283 121 l S
+n 0 104 m 493.2283 104 l S
+n 0 78 m 493.2283 78 l S
+n 0 52 m 493.2283 52 l S
+n 0 26 m 493.2283 26 l S
+n 99.2126 0 m 99.2126 121 l S
+Q
+Q
+Q
+ 
+
+endstream
+endobj
+14 0 obj
+<<
+/Contents 15 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+15 0 obj
+<<
+/Length 13796
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 57.02362 771.7008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (F. Database design) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 630.7008 cm
+q
+0.066700 0.066700 0.066700 rg
+n 0 136 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 119 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 102 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 85 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 68 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 51 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 34 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 17 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 123 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Entity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 123 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Suggested key attributes) Tj T* ET
+Q
+Q
+0.000000 0.000000 0.000000 rg
+q
+1 0 0 1 5 106 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (User) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 106 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (id, name, email, password_hash, role, status) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 89 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Organization) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 89 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (id, name, type, verification_status, contact, service_area) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 72 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (FoodListing) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 72 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (id, donor_org_id, title, category, quantity, unit, prepared_at, expiry_at, storage_notes, allergens, status, location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 55 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Reservation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 55 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (id, listing_id, recipient_org_id, requested_qty, pickup_slot, status) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 38 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Pickup) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 38 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (id, reservation_id, volunteer_id, scheduled_at, collected_at, status) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 21 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (DonationVerification) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 21 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (id, pickup_id, donor_confirmed_qty, recipient_confirmed_qty, proof_url, verified_at, discrepancy_note) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Notification) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7165 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (id, user_id, type, message, read_at, created_at) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0.780400 0.780400 0.780400 RG
+.35 w
+n 0 136 m 493.2283 136 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 136 l S
+n 493.2283 0 m 493.2283 136 l S
+n 0 119 m 493.2283 119 l S
+n 0 102 m 493.2283 102 l S
+n 0 85 m 493.2283 85 l S
+n 0 68 m 493.2283 68 l S
+n 0 51 m 493.2283 51 l S
+n 0 34 m 493.2283 34 l S
+n 0 17 m 493.2283 17 l S
+n 107.7165 0 m 107.7165 136 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 588.1008 cm
+q
+BT 1 0 0 1 0 27.9 Tm 12.2 TL /F2 8.7 Tf 0.102000 0.102000 0.102000 rg (Relationships:) Tj /F1 8.7 Tf ( Organization 1\227many FoodListing; FoodListing 1\227many Reservation; Reservation 1\2270/1 Pickup; Pickup) Tj T* (1\2270/1 DonationVerification; User 1\227many Notification. Users may belong to an organization through an) Tj T* (OrganizationMember association.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 545.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 27.9 Tm /F1 8.7 Tf 12.2 TL (Suggested ERD direction: draw each entity as a table with PK/FK labels, cardinalities and unique constraints. Include) Tj T* (lookup/status values as enums or reference tables. The relationship summary above is the minimum expected model; teams) Tj T* (should add join entities where membership or many-to-many relationships require them.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 520.5008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (G. REST API specification) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 335.5008 cm
+q
+0.066700 0.066700 0.066700 rg
+n 0 180 493.2283 -26 re f*
+1.000000 1.000000 1.000000 rg
+n 0 154 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 137 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 120 493.2283 -26 re f*
+0.968600 0.968600 0.968600 rg
+n 0 94 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 77 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 60 493.2283 -26 re f*
+1.000000 1.000000 1.000000 rg
+n 0 34 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 17 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 167 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Method) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 167 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Endpoint) Tj T* ET
+Q
+Q
+q
+1 0 0 1 200.5906 167 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Role) Tj T* ET
+Q
+Q
+q
+1 0 0 1 291.2992 167 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Purpose) Tj T* ET
+Q
+Q
+q
+1 0 0 1 438.7008 158 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 10.5 Tm /F2 7.5 Tf 9 TL (Expected) Tj T* (status) Tj T* ET
+Q
+Q
+0.000000 0.000000 0.000000 rg
+q
+1 0 0 1 5 141 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (POST) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 141 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (/api/auth/register) Tj T* ET
+Q
+Q
+q
+1 0 0 1 200.5906 141 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Public) Tj T* ET
+Q
+Q
+q
+1 0 0 1 291.2992 141 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Create account / request verification) Tj T* ET
+Q
+Q
+q
+1 0 0 1 438.7008 141 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (201, 400, 409) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 124 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (POST) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 124 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (/api/listings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 200.5906 124 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Donor) Tj T* ET
+Q
+Q
+q
+1 0 0 1 291.2992 124 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Publish surplus listing) Tj T* ET
+Q
+Q
+q
+1 0 0 1 438.7008 124 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (201, 400, 403) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 107 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (GET) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 98 cm
+q
+BT 1 0 0 1 0 10.8 Tm 9 TL /F1 7.2 Tf 0.102000 0.102000 0.102000 rg (/api/listings?status=AVAILABLE) Tj (&page;) Tj (=0) Tj (&si) Tj  T* (ze;) Tj (=10) Tj T* ET
+Q
+Q
+q
+1 0 0 1 200.5906 107 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Authenticated) Tj T* ET
+Q
+Q
+q
+1 0 0 1 291.2992 107 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Search and paginate listings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 438.7008 107 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (200, 400) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 81 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (POST) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 81 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (/api/listings/{id}/reservations) Tj T* ET
+Q
+Q
+q
+1 0 0 1 200.5906 81 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Recipient) Tj T* ET
+Q
+Q
+q
+1 0 0 1 291.2992 81 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Reserve requested quantity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 438.7008 81 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (201, 409, 422) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 64 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (PATCH) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 64 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (/api/reservations/{id}/pickup-slot) Tj T* ET
+Q
+Q
+q
+1 0 0 1 200.5906 64 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Donor / Recipient) Tj T* ET
+Q
+Q
+q
+1 0 0 1 291.2992 64 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Agree pickup slot) Tj T* ET
+Q
+Q
+q
+1 0 0 1 438.7008 64 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (200, 403, 409) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 47 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (POST) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 47 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (/api/pickups/{id}/confirm-collection) Tj T* ET
+Q
+Q
+q
+1 0 0 1 200.5906 38 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (Assigned volunteer /) Tj T* (parties) Tj T* ET
+Q
+Q
+q
+1 0 0 1 291.2992 47 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Record collection evidence) Tj T* ET
+Q
+Q
+q
+1 0 0 1 438.7008 47 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (200, 403, 409) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 21 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (POST) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 21 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (/api/pickups/{id}/verify) Tj T* ET
+Q
+Q
+q
+1 0 0 1 200.5906 21 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Donor + Recipient) Tj T* ET
+Q
+Q
+q
+1 0 0 1 291.2992 21 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Confirm handover quantities) Tj T* ET
+Q
+Q
+q
+1 0 0 1 438.7008 21 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (200, 422) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (GET) Tj T* ET
+Q
+Q
+q
+1 0 0 1 47.51969 4 cm
+q
+BT 1 0 0 1 0 1.8 Tm 9 TL /F1 7.2 Tf 0.102000 0.102000 0.102000 rg (/api/reports/impact?from=) Tj (&to;) Tj (=) Tj T* ET
+Q
+Q
+q
+1 0 0 1 200.5906 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Organization member) Tj T* ET
+Q
+Q
+q
+1 0 0 1 291.2992 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (View verified impact metrics) Tj T* ET
+Q
+Q
+q
+1 0 0 1 438.7008 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (200, 403) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0.780400 0.780400 0.780400 RG
+.35 w
+n 0 180 m 493.2283 180 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 180 l S
+n 493.2283 0 m 493.2283 180 l S
+n 0 154 m 493.2283 154 l S
+n 0 137 m 493.2283 137 l S
+n 0 120 m 493.2283 120 l S
+n 0 94 m 493.2283 94 l S
+n 0 77 m 493.2283 77 l S
+n 0 60 m 493.2283 60 l S
+n 0 34 m 493.2283 34 l S
+n 0 17 m 493.2283 17 l S
+n 42.51969 0 m 42.51969 180 l S
+n 195.5906 0 m 195.5906 180 l S
+n 286.2992 0 m 286.2992 180 l S
+n 433.7008 0 m 433.7008 180 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 316.5008 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Representative request and response contract) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 273.9008 cm
+q
+BT 1 0 0 1 0 27.9 Tm 12.2 TL /F1 8.7 Tf 0.102000 0.102000 0.102000 rg (Example request \(adapt field names to the selected resource\): ) Tj /F5 8.7 Tf (POST /api/) Tj (<) Tj (resource) Tj (>) Tj /F1 8.7 Tf ( with JSON body containing only) Tj T* (writable fields, such as ) Tj /F5 8.7 Tf ({ "title": "Example", "quantity": 12, "unit": "kg" }) Tj /F1 8.7 Tf (. Do not accept ownerId, role,) Tj T* (status or audit timestamps from the client when these must be derived by the server.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 231.3008 cm
+q
+BT 1 0 0 1 0 27.9 Tm 12.2 TL /F1 8.7 Tf 0.102000 0.102000 0.102000 rg (Example success response: ) Tj /F5 8.7 Tf ({ "id": 1042, "status": "CREATED", "message": "Request accepted" }) Tj /F1 8.7 Tf (.) Tj T* (Validation errors should return HTTP 400 with field-level details; unauthenticated requests 401; unauthorized access 403;) Tj T* (missing records 404; conflicting state or quantity 409; semantically invalid business operations 422.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 206.3008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (H. Frontend screens) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 188.1008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Role-aware sign-in and organization verification) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 169.9008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Donor dashboard: active listings, reserved quantities, expiry alerts and completed donations) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 151.7008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Create/edit listing form with required food-safety and pickup fields) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 133.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Recipient discovery page with filters, listing detail and reservation flow) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 115.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Pickup calendar and volunteer task view) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 97.10079 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Handover verification screen with quantity comparison and evidence upload) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 78.90079 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Impact dashboard with date filters, status funnel and CSV/PDF export) Tj T* ET
+Q
+Q
+ 
+
+endstream
+endobj
+16 0 obj
+<<
+/Contents 17 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+17 0 obj
+<<
+/Length 12706
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 57.02362 771.7008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (I. Logical system architecture) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 690.1654 cm
+0.941200 0.941200 0.941200 rg
+0.133300 0.133300 0.133300 RG
+n
+8.503937 17.00787 m
+60 17.00787 l
+64.70098 17.00787 68.50394 20.81083 68.50394 25.51181 c
+68.50394 51.02362 l
+68.50394 55.7246 64.70098 59.52756 60 59.52756 c
+8.503937 59.52756 l
+3.802961 59.52756 0 55.7246 0 51.02362 c
+0 25.51181 l
+0 20.81083 3.802961 17.00787 8.503937 17.00787 c
+h
+B*
+0.066700 0.066700 0.066700 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 24.72147 42.51969 Tm (React) Tj T* ET
+BT 1 0 0 1 16.5 32.59843 Tm (UI + Router) Tj T* ET
+0.235300 0.235300 0.235300 RG
+1.2 w
+n 68.50394 38.26772 m 78.4252 38.26772 l S
+n 78.4252 38.26772 m 74.17323 42.51969 l S
+n 78.4252 38.26772 m 74.17323 34.01575 l S
+0.941200 0.941200 0.941200 rg
+0.133300 0.133300 0.133300 RG
+n
+91.1811 17.00787 m
+142.6772 17.00787 l
+147.3781 17.00787 151.1811 20.81083 151.1811 25.51181 c
+151.1811 51.02362 l
+151.1811 55.7246 147.3781 59.52756 142.6772 59.52756 c
+91.1811 59.52756 l
+86.48013 59.52756 82.67717 55.7246 82.67717 51.02362 c
+82.67717 25.51181 l
+82.67717 20.81083 86.48013 17.00787 91.1811 17.00787 c
+h
+B*
+0.066700 0.066700 0.066700 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 91.5 42.51969 Tm (Spring Security) Tj T* ET
+BT 1 0 0 1 109.5 32.59843 Tm (JWT) Tj T* ET
+0.235300 0.235300 0.235300 RG
+1.2 w
+n 151.1811 38.26772 m 161.1024 38.26772 l S
+n 161.1024 38.26772 m 156.8504 42.51969 l S
+n 161.1024 38.26772 m 156.8504 34.01575 l S
+0.941200 0.941200 0.941200 rg
+0.133300 0.133300 0.133300 RG
+n
+173.8583 17.00787 m
+225.3543 17.00787 l
+230.0553 17.00787 233.8583 20.81083 233.8583 25.51181 c
+233.8583 51.02362 l
+233.8583 55.7246 230.0553 59.52756 225.3543 59.52756 c
+173.8583 59.52756 l
+169.1573 59.52756 165.3543 55.7246 165.3543 51.02362 c
+165.3543 25.51181 l
+165.3543 20.81083 169.1573 17.00787 173.8583 17.00787 c
+h
+B*
+0.066700 0.066700 0.066700 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 171.5 42.51969 Tm (REST Controllers) Tj T* ET
+BT 1 0 0 1 188.5 32.59843 Tm (DTOs) Tj T* ET
+0.235300 0.235300 0.235300 RG
+1.2 w
+n 233.8583 38.26772 m 243.7795 38.26772 l S
+n 243.7795 38.26772 m 239.5276 42.51969 l S
+n 243.7795 38.26772 m 239.5276 34.01575 l S
+0.941200 0.941200 0.941200 rg
+0.133300 0.133300 0.133300 RG
+n
+256.5354 17.00787 m
+308.0315 17.00787 l
+312.7325 17.00787 316.5354 20.81083 316.5354 25.51181 c
+316.5354 51.02362 l
+316.5354 55.7246 312.7325 59.52756 308.0315 59.52756 c
+256.5354 59.52756 l
+251.8345 59.52756 248.0315 55.7246 248.0315 51.02362 c
+248.0315 25.51181 l
+248.0315 20.81083 251.8345 17.00787 256.5354 17.00787 c
+h
+B*
+0.066700 0.066700 0.066700 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 260.0 42.51969 Tm (Service Layer) Tj T* ET
+BT 1 0 0 1 255.0 32.59843 Tm (Business Logic) Tj T* ET
+0.235300 0.235300 0.235300 RG
+1.2 w
+n 316.5354 38.26772 m 326.4567 38.26772 l S
+n 326.4567 38.26772 m 322.2047 42.51969 l S
+n 326.4567 38.26772 m 322.2047 34.01575 l S
+0.941200 0.941200 0.941200 rg
+0.133300 0.133300 0.133300 RG
+n
+339.2126 17.00787 m
+390.7087 17.00787 l
+395.4096 17.00787 399.2126 20.81083 399.2126 25.51181 c
+399.2126 51.02362 l
+399.2126 55.7246 395.4096 59.52756 390.7087 59.52756 c
+339.2126 59.52756 l
+334.5116 59.52756 330.7087 55.7246 330.7087 51.02362 c
+330.7087 25.51181 l
+330.7087 20.81083 334.5116 17.00787 339.2126 17.00787 c
+h
+B*
+0.066700 0.066700 0.066700 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 338.5 42.51969 Tm (Spring Data JPA) Tj T* ET
+BT 1 0 0 1 349.0 32.59843 Tm (Hibernate) Tj T* ET
+0.235300 0.235300 0.235300 RG
+1.2 w
+n 399.2126 38.26772 m 409.1339 38.26772 l S
+n 409.1339 38.26772 m 404.8819 42.51969 l S
+n 409.1339 38.26772 m 404.8819 34.01575 l S
+0.941200 0.941200 0.941200 rg
+0.133300 0.133300 0.133300 RG
+n
+421.8898 17.00787 m
+473.3858 17.00787 l
+478.0868 17.00787 481.8898 20.81083 481.8898 25.51181 c
+481.8898 51.02362 l
+481.8898 55.7246 478.0868 59.52756 473.3858 59.52756 c
+421.8898 59.52756 l
+417.1888 59.52756 413.3858 55.7246 413.3858 51.02362 c
+413.3858 25.51181 l
+413.3858 20.81083 417.1888 17.00787 421.8898 17.00787 c
+h
+B*
+0.066700 0.066700 0.066700 rg
+BT /F2 7 Tf 8.4 TL ET
+BT 1 0 0 1 435.5 42.51969 Tm (MySQL) Tj T* ET
+BT 1 0 0 1 422.5 32.59843 Tm (Relational Data) Tj T* ET
+Q
+q
+1 0 0 1 57.02362 664.9654 cm
+q
+0.333300 0.333300 0.333300 rg
+BT 1 0 0 1 0 11.8 Tm /F1 7.4 Tf 9.6 TL (External services \(email, maps, file storage or weather where applicable\) must be accessed through backend adapters. The browser must never) Tj T* (hold third-party secret keys. For a classroom demo, integrations may be replaced by a documented mock adapter.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 639.9654 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (J. Testing requirements) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 489.9654 cm
+q
+0.066700 0.066700 0.066700 rg
+n 0 145 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 128 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 111 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 94 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 77 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 60 493.2283 -17 re f*
+0.968600 0.968600 0.968600 rg
+n 0 43 493.2283 -17 re f*
+1.000000 1.000000 1.000000 rg
+n 0 26 493.2283 -26 re f*
+1.000000 1.000000 1.000000 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 132 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Test category) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.8819 132 cm
+q
+1.000000 1.000000 1.000000 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Minimum test evidence) Tj T* ET
+Q
+Q
+0.000000 0.000000 0.000000 rg
+q
+1 0 0 1 5 115 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Positive workflow) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.8819 115 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Create a valid record; complete the expected status flow; verify persisted data and dashboard updates.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 98 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Negative validation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.8819 98 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Missing required fields, invalid formats, negative quantity, invalid date range and unsupported status transition.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 81 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Authorization) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.8819 81 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Unauthenticated call; wrong role; user attempts to access another organization's or user's record.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 64 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Concurrency / integrity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.8819 64 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Two users attempt to reserve or allocate the same remaining quantity; verify no over-commitment.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 47 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Integration) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.8819 47 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (React form ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( Axios ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( REST API ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( service ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( repository ) Tj /F4 7.2 Tf 9 TL (\256) Tj /F1 7.2 Tf 9 TL ( MySQL; verify response and UI error state.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 30 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Reporting) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.8819 30 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Compare dashboard totals with known test records; ensure only approved/verified states are counted.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 13 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 1.8 Tm /F1 7.2 Tf 9 TL (Security) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.8819 4 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 10.8 Tm /F1 7.2 Tf 9 TL (Password hashing, JWT expiry, server-side role checks, input validation, safe file upload limits and no secrets in) Tj T* (source.) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0.780400 0.780400 0.780400 RG
+.35 w
+n 0 145 m 493.2283 145 l S
+n 0 0 m 493.2283 0 l S
+n 0 0 m 0 145 l S
+n 493.2283 0 m 493.2283 145 l S
+n 0 128 m 493.2283 128 l S
+n 0 111 m 493.2283 111 l S
+n 0 94 m 493.2283 94 l S
+n 0 77 m 493.2283 77 l S
+n 0 60 m 493.2283 60 l S
+n 0 43 m 493.2283 43 l S
+n 0 26 m 493.2283 26 l S
+n 104.8819 0 m 104.8819 145 l S
+Q
+Q
+Q
+q
+1 0 0 1 57.02362 464.9654 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (K. Resume value and interview preparation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 446.7654 cm
+q
+BT 1 0 0 1 0 3.5 Tm 12.2 TL /F2 8.7 Tf 0.102000 0.102000 0.102000 rg (Professional resume project title:) Tj /F1 8.7 Tf ( 1. FoodBridge) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 427.7654 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Resume summary) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 385.1654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 27.9 Tm /F1 8.7 Tf 12.2 TL (Developed a full-stack food rescue platform that connects food donors with recipient organizations through searchable) Tj T* (surplus listings, reservations and scheduled pickups. Implemented expiry-aware workflows and two-party handover) Tj T* (verification to distinguish listed food from confirmed redistribution.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 354.7654 cm
+q
+BT 1 0 0 1 0 15.7 Tm 12.2 TL /F2 8.7 Tf 0.102000 0.102000 0.102000 rg (Recommended technology stack:) Tj /F1 8.7 Tf ( Java 17+, Spring Boot 3.x, Spring Web, Spring Security, JWT, Spring Data JPA,) Tj T* (Hibernate, MySQL, React, React Router, Axios, Bootstrap/Material UI, Recharts/Chart.js, Postman, Git.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 335.7654 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Resume bullet points \(use only after implementing and testing each item\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 305.3654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 15.7 Tm /F1 8.7 Tf 12.2 TL (\177 Built a role-based food redistribution platform using Spring Boot, React and MySQL to connect verified donors with recipient) Tj T* (organizations.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 287.1654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Designed REST APIs for food listings, quantity reservations, pickup scheduling and two-party donation verification.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 268.9654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Implemented transactional reservation rules to prevent over-allocation during concurrent booking attempts.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 250.7654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Developed expiry-aware search, status-driven workflows, notifications and impact dashboards for verified collection metrics.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 220.3654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 15.7 Tm /F1 8.7 Tf 12.2 TL (\177 Secured organization-scoped resources with JWT authentication, role-based authorization, validation and centralized) Tj T* (exception handling.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 201.3654 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Technical challenges to solve) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 183.1654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Prevent double reservation under concurrent requests.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 164.9654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Design a trustworthy two-party verification workflow and discrepancy handling.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 146.7654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Model listing, reservation and pickup statuses without allowing invalid transitions.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 128.5654 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Protect organization data and uploaded proof files.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 109.5654 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Important architectural decisions to explain) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 91.36535 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Use a normalized model with separate listing, reservation, pickup and verification records.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 73.16535 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Use transactional service methods and optimistic/pessimistic locking for quantity allocation.) Tj T* ET
+Q
+Q
+ 
+
+endstream
+endobj
+18 0 obj
+<<
+/Contents 19 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+19 0 obj
+<<
+/Length 5723
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 57.02362 775.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Use role and organization membership checks in backend authorization.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 757.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Keep verified quantities distinct from listed and reserved quantities in all reports.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 738.3008 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Business logic to understand) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 720.1008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 A listing must have a future pickup deadline and positive quantity.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 701.9008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 A reservation cannot exceed available quantity; use a transaction/locking strategy to prevent race conditions.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 671.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 15.7 Tm /F1 8.7 Tf 12.2 TL (\177 Only the donor can edit an available listing; after reservation, critical changes require recipient acknowledgement or) Tj T* (cancellation.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 653.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 A recipient can reserve only within its approved organization account; volunteers see only assigned pickups.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 634.3008 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Technical interview questions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 616.1008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (1. How would you prevent two recipients from reserving the final available quantity at the same time?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 597.9008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (2. Why should a listing, reservation and pickup be separate entities?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 579.7008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (3. How do you enforce organization-level access control?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 561.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (4. What is the difference between listed, reserved and verified collected quantity?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 543.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (5. How would you design expiry processing and avoid duplicate notifications?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 524.3008 cm
+q
+0.235300 0.235300 0.235300 rg
+BT 1 0 0 1 0 3 Tm /F3 10 Tf 13 TL (Expected demonstration scenarios) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 506.1008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (1. Donor creates a listing with an approaching pickup deadline.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 487.9008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (2. Two recipients attempt to reserve the same limited quantity; show conflict-safe behavior.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 469.7008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (3. Recipient books a pickup and volunteer updates progress.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 451.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (4. Donor and recipient confirm different quantities; show discrepancy workflow.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 433.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (5. Impact report counts only verified collected quantity.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 408.3008 cm
+q
+0.133300 0.133300 0.133300 rg
+BT 1 0 0 1 0 3.5 Tm /F2 12.5 Tf 16 TL (L. Project deliverables) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 390.1008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Backend source code with documented setup and configuration.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 371.9008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Frontend source code with documented setup and environment variables.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 353.7008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Database schema / initialization scripts and representative seed data.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 335.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 ER diagram and logical system architecture diagram.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 317.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 API documentation and a complete Postman collection, including error cases.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 299.1008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Test plan, test cases and execution evidence.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 280.9008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 GitHub repository with meaningful commits and a clear README.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 262.7008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Screenshots of the main workflows and dashboards.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 244.5008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Deployment instructions and a working demonstration environment, if available.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.02362 226.3008 cm
+q
+0.102000 0.102000 0.102000 rg
+BT 1 0 0 1 0 3.5 Tm /F1 8.7 Tf 12.2 TL (\177 Final demonstration and a concise SDG impact report with metric definitions and limitations.) Tj T* ET
+Q
+Q
+ 
+
+endstream
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000141 00000 n 
+0000000190 00000 n 
+0000000389 00000 n 
+0000007217 00000 n 
+0000007290 00000 n 
+0000007397 00000 n 
+0000007509 00000 n 
+0000007628 00000 n 
+0000007706 00000 n 
+0000007812 00000 n 
+0000008013 00000 n 
+0000018168 00000 n 
+0000018369 00000 n 
+0000032219 00000 n 
+0000032420 00000 n 
+0000045180 00000 n 
+0000045381 00000 n 
+trailer
+<<
+/Size 20
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+51157
+%%EOF

@@ -6,4 +6,6 @@ target/
 *.log
 *.jar
 *.class
-node_modules/
+data/
+frontend/node_modules/
+frontend/dist/

@@ -1,195 +1,338 @@
-import React, { useState, useEffect } from 'react';
-import api from '../services/api';
-import { Search, MapPin, Calendar, Package, Sparkles } from 'lucide-react';
-import DemoModeNotice from '../components/DemoModeNotice';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import api, { extractErrorMessage } from '../api/client';
+import ConfirmDialog from '../components/ConfirmDialog';
+import Icon from '../components/Icon';
+import NgoFeedbackForm from '../components/NgoFeedbackForm';
+import OrganizationVerificationBanner from '../components/OrganizationVerificationBanner';
+import PageHeader from '../components/PageHeader';
+import StatusBadge from '../components/StatusBadge';
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
+import { FALLBACK_FOOD_IMAGE, formatCountdown, getFoodImage } from '../utils/foodMedia';
+
+const CATEGORIES = ['All', 'Prepared Meals', 'Bakery', 'Fresh Produce', 'Dairy & Chilled', 'Packaged Dry Goods'];
 
 export default function RecipientDiscovery() {
+  const { organization } = useAuth();
+  const { showToast } = useToast();
   const [listings, setListings] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedListing, setSelectedListing] = useState(null);
-  const [requestedQty, setRequestedQty] = useState('');
   const [reservations, setReservations] = useState([]);
-  const [reservationError, setReservationError] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [filters, setFilters] = useState({ q: '', area: '', category: 'All', excludeAllergens: '', minQty: '' });
+  const [slotInput, setSlotInput] = useState({});
+  const [latestCode, setLatestCode] = useState(null);
+  const [cancelTarget, setCancelTarget] = useState(null);
+  const [nowMs, setNowMs] = useState(Date.now());
 
-  const fetchListings = async () => {
+  const loadData = async (overrideCategory) => {
     try {
-      const res = await api.get('/listings?status=AVAILABLE&size=50');
-      setListings(res.data.items || []);
+      const cat = overrideCategory !== undefined ? overrideCategory : filters.category;
+      const params = { status: 'AVAILABLE', size: 30 };
+      if (filters.q) params.q = filters.q;
+      if (filters.area) params.area = filters.area;
+      if (cat && cat !== 'All') params.category = cat;
+      if (filters.minQty) params.minQty = filters.minQty;
+      if (filters.excludeAllergens) {
+        params.excludeAllergens = filters.excludeAllergens.split(',').map((s) => s.trim()).filter(Boolean);
+      }
+
+      const [listRes, resRes] = await Promise.all([
+        api.get('/listings', { params }),
+        api.get('/reservations')
+      ]);
+      setListings(listRes.data.content || []);
+      setReservations(resRes.data || []);
     } catch (err) {
-      console.error('Failed to load listings', err);
+      showToast(extractErrorMessage(err), 'error');
     } finally {
       setLoading(false);
     }
   };
 
-  const fetchReservations = async () => {
-    try {
-      const res = await api.get('/reservations/mine?size=50');
-      setReservations(res.data.items || []);
-      setReservationError('');
-    } catch (err) {
-      setReservationError(err.response?.data?.message || 'Failed to load your reservation history');
-    }
-  };
-
   useEffect(() => {
-    fetchListings();
-    fetchReservations();
-    const refresh = window.setInterval(() => {
-      fetchListings();
-      fetchReservations();
-    }, 12000);
-    return () => window.clearInterval(refresh);
+    loadData();
+    const timer = setInterval(() => setNowMs(Date.now()), 30000);
+    return () => clearInterval(timer);
   }, []);
 
-  const handleReserve = async (e) => {
-    e.preventDefault();
-    if (!selectedListing) return;
-    const idempotencyKey = crypto.randomUUID();
+  const handleQuickReserve = async (listing) => {
     try {
-      await api.post(`/listings/${selectedListing.id}/reservations`, {
-        requestedQty: parseFloat(requestedQty)
-      }, {
-        headers: { 'Idempotency-Key': idempotencyKey }
-      });
-      setSelectedListing(null);
-      setRequestedQty('');
-      await Promise.all([fetchListings(), fetchReservations()]);
+      const qty = Number(listing.availableQty);
+      const res = await api.post(
+        `/listings/${listing.id}/reservations`,
+        { requestedQty: qty },
+        { headers: { 'Idempotency-Key': `ui-${listing.id}-${Date.now()}` } }
+      );
+      setLatestCode({ reservationId: res.data.id, code: res.data.confirmationCode, title: listing.title });
+      showToast(`Reserved ${qty} ${listing.unit} of "${listing.title}".`);
+      loadData();
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to reserve listing');
+      showToast(extractErrorMessage(err), 'error');
     }
   };
 
+  const handleProposeSlot = async (resId) => {
+    const raw = slotInput[resId];
+    if (!raw) {
+      showToast('Select a pickup date and time first.', 'warning');
+      return;
+    }
+    try {
+      await api.patch(`/reservations/${resId}/pickup-slot`, {
+        scheduledAt: new Date(raw).toISOString(),
+        action: 'PROPOSE'
+      });
+      showToast('Pickup slot proposed to donor.');
+      loadData();
+    } catch (err) {
+      showToast(extractErrorMessage(err), 'error');
+    }
+  };
+
+  const handleConfirmCancel = async () => {
+    if (!cancelTarget) return;
+    try {
+      await api.post(`/reservations/${cancelTarget.id}/cancel`);
+      showToast('Reservation cancelled.');
+      setCancelTarget(null);
+      loadData();
+    } catch (err) {
+      showToast(extractErrorMessage(err), 'error');
+    }
+  };
+
+  const isApproved = organization?.verificationStatus === 'APPROVED';
+
   return (
-    <div className="app-dashboard recipient-dashboard max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <DemoModeNotice />
-      <div>
-        <h1 className="text-3xl font-extrabold text-white tracking-tight">Recipient Discovery</h1>
-        <p className="text-slate-400 mt-1">Discover verified surplus food listings across Andhra Pradesh and reserve securely</p>
-      </div>
+    <div className="fb-page">
+      <div className="fb-container">
+        <OrganizationVerificationBanner />
 
-      {loading ? (
-        <div className="p-12 text-center text-slate-400">Loading available surplus listings...</div>
-      ) : listings.length === 0 ? (
-        <div className="p-12 text-center text-slate-400 glass-card rounded-2xl border border-slate-700/50">
-          No available surplus listings at the moment. Check back soon!
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {listings.map(l => (
-            <div key={l.id} className="glass-card rounded-2xl border border-slate-700/50 overflow-hidden flex flex-col justify-between shadow-xl hover:border-emerald-500/40 transition">
-              <div>
-                <div className="h-48 w-full overflow-hidden bg-slate-900 relative">
-                  <img
-                    src={l.imageUrl || "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"}
-                    alt={l.title}
-                    className="w-full h-full object-cover hover:scale-105 transition duration-500"
-                  />
-                  <div className="absolute top-3 right-3 bg-slate-950/80 backdrop-blur-md text-emerald-300 text-xs px-3 py-1 rounded-full font-bold border border-emerald-500/30">
-                    {l.category}
-                  </div>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-lg font-bold text-white mb-2">{l.title}</h3>
-                  <p className="text-sm text-slate-400 mb-6 line-clamp-2">{l.storageNotes || 'Fresh surplus prepared for redistribution.'}</p>
-                  <div className="space-y-2.5 text-sm text-slate-300">
-                    <div className="flex items-center space-x-2.5">
-                      <Package className="h-4 w-4 text-emerald-400" />
-                      <span>Available: <strong className="text-white">{l.quantity - l.reservedQty} {l.unit}</strong></span>
-                    </div>
-                    <div className="flex items-center space-x-2.5">
-                      <MapPin className="h-4 w-4 text-emerald-400" />
-                      <span>District: <strong className="text-white">{l.pickupDistrict || 'Andhra Pradesh'}</strong> ({l.pickupArea || 'General'})</span>
-                    </div>
-                    <div className="flex items-center space-x-2.5">
-                      <Calendar className="h-4 w-4 text-amber-400" />
-                      <span>Expires: {new Date(l.expiryAt).toLocaleString()}</span>
-                    </div>
-                  </div>
-                </div>
+        <PageHeader
+          eyebrow="Surplus Marketplace"
+          icon="grid"
+          title="Find Surplus Food"
+          lead="Sorted by earliest pickup deadline. Inspect food quality at collection."
+        />
+
+        {latestCode && (
+          <div className="code-banner">
+            <div className="code-banner-copy">
+              <div className="code-banner-label">
+                <Icon name="shield" size={15} /> Handover Confirmation Code
               </div>
-              <div className="px-6 py-4 bg-slate-900/40 border-t border-slate-700/40">
-                <button
-                  onClick={() => setSelectedListing(l)}
-                  className="w-full bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 py-2.5 px-4 rounded-xl text-sm font-bold hover:from-emerald-300 hover:to-teal-300 shadow-lg shadow-emerald-500/20 transition"
-                >
-                  Reserve Quantity
-                </button>
+              <div className="code-banner-title">
+                {latestCode.title} <span className="code-banner-id">Reservation #{latestCode.reservationId}</span>
               </div>
+              <div className="code-banner-note">Share this code with the donor only at physical handover.</div>
             </div>
-          ))}
-        </div>
-      )}
-
-      <section className="glass-card rounded-2xl border border-slate-700/50 overflow-hidden">
-        <div className="px-6 py-5 border-b border-slate-700/50 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white">Your reservations and deliveries</h2>
-          <span className="text-xs text-slate-400">{reservations.length} records · refreshes automatically</span>
-        </div>
-        {reservationError && <p role="alert" className="px-6 py-3 text-sm text-rose-300">{reservationError}</p>}
-        {reservations.length === 0 ? (
-          <p className="p-6 text-sm text-slate-400">No reservations yet. New demo and community activity will appear here.</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-700/50">
-              <thead><tr>{['Food','Quantity','Status','Order date','Pickup'].map(label => <th key={label} className="px-6 py-3 text-left text-xs text-slate-400 uppercase">{label}</th>)}</tr></thead>
-              <tbody className="divide-y divide-slate-700/40">
-                {reservations.map(reservation => (
-                  <tr key={reservation.id}>
-                    <td className="px-6 py-4 text-sm font-bold text-white">{reservation.listingTitle?.replace(/^\[DEMO\]\s*/, '')}</td>
-                    <td className="px-6 py-4 text-sm text-slate-300">{reservation.requestedQty} {reservation.unit}</td>
-                    <td className="px-6 py-4"><span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-300">{reservation.status.replaceAll('_', ' ')}</span></td>
-                    <td className="px-6 py-4 text-sm text-slate-400">{new Date(reservation.createdAt).toLocaleDateString()}</td>
-                    <td className="px-6 py-4 text-sm text-slate-400">{reservation.pickupSlotAt ? new Date(reservation.pickupSlotAt).toLocaleString() : 'Awaiting schedule'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="code-banner-value">{latestCode.code}</div>
           </div>
         )}
-      </section>
 
-      {/* Reservation Modal */}
-      {selectedListing && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="glass-card rounded-2xl max-w-md w-full p-8 shadow-2xl border border-slate-700">
-            <h3 className="text-xl font-bold text-white mb-2">Reserve: {selectedListing.title}</h3>
-            <p className="text-sm text-slate-400 mb-6">
-              Available quantity: <strong className="text-emerald-400">{selectedListing.quantity - selectedListing.reservedQty} {selectedListing.unit}</strong>
-            </p>
-            <form onSubmit={handleReserve} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">Requested Quantity ({selectedListing.unit})</label>
-                <input
-                  type="number"
-                  step="0.001"
-                  required
-                  max={selectedListing.quantity - selectedListing.reservedQty}
-                  value={requestedQty}
-                  onChange={e => setRequestedQty(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-                  placeholder="5.0"
-                />
-              </div>
-              <div className="flex justify-end space-x-3 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setSelectedListing(null)}
-                  className="px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-700 transition"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 rounded-xl text-sm font-bold hover:from-emerald-300 hover:to-teal-300 shadow-lg shadow-emerald-500/20 transition"
-                >
-                  Confirm Reservation
-                </button>
-              </div>
-            </form>
+        {/* Filters */}
+        <section className="panel filter-panel">
+          <div className="chip-row">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`chip${filters.category === cat ? ' active' : ''}`}
+                onClick={() => {
+                  setFilters({ ...filters, category: cat });
+                  loadData(cat);
+                }}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <div className="filter-grid">
+            <div className="input-with-icon">
+              <Icon name="search" size={16} />
+              <input
+                className="fb-input"
+                placeholder="Search food title..."
+                value={filters.q}
+                onChange={(e) => setFilters({ ...filters, q: e.target.value })}
+              />
+            </div>
+            <div className="input-with-icon">
+              <Icon name="mapPin" size={16} />
+              <input
+                className="fb-input"
+                placeholder="Area (e.g. Downtown)"
+                value={filters.area}
+                onChange={(e) => setFilters({ ...filters, area: e.target.value })}
+              />
+            </div>
+            <div className="input-with-icon">
+              <Icon name="shield" size={16} />
+              <input
+                className="fb-input"
+                placeholder="Exclude allergens (e.g. Gluten)"
+                value={filters.excludeAllergens}
+                onChange={(e) => setFilters({ ...filters, excludeAllergens: e.target.value })}
+              />
+            </div>
+            <div className="filter-actions">
+              <input
+                type="number"
+                className="fb-input"
+                placeholder="Min qty"
+                value={filters.minQty}
+                onChange={(e) => setFilters({ ...filters, minQty: e.target.value })}
+              />
+              <button className="fb-btn fb-btn-primary fb-btn-sm" onClick={() => loadData()}>
+                <Icon name="filter" size={14} />
+                Filter
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div className="results-bar">
+          <span className="results-count">
+            <strong>{listings.length}</strong> {listings.length === 1 ? 'listing' : 'listings'} available
+          </span>
+          <span className="results-hint"><Icon name="clock" size={14} /> Live countdowns refresh automatically</span>
+        </div>
+
+        {/* Marketplace Cards */}
+        {loading ? (
+          <div className="fb-grid-3 section-gap">
+            {[1, 2, 3].map((n) => <div key={n} className="fb-skeleton" style={{ height: 340 }} />)}
+          </div>
+        ) : listings.length > 0 ? (
+          <div className="fb-grid-3 section-gap">
+            {listings.map((l) => (
+              <article key={l.id} className="fb-card fb-card-hover food-card">
+                <Link className="food-media" to={`/listings/${l.id}`}>
+                  <img
+                    src={getFoodImage(l.photoUrl, l.category)}
+                    alt={l.title}
+                    onError={(e) => { e.currentTarget.src = FALLBACK_FOOD_IMAGE; }}
+                  />
+                </Link>
+                <div className="food-card-body">
+                  <div className="food-badges">
+                    <span className="fb-pill fb-pill-neutral">{l.category}</span>
+                    <StatusBadge status={l.urgencyLevel} />
+                  </div>
+                  <Link to={`/listings/${l.id}`}>
+                    <h3 className="food-title">{l.title}</h3>
+                  </Link>
+                  <div className="food-sub">
+                    <Icon name="building" size={14} /> {l.donorOrgName}
+                    <span className="dot-sep">·</span>
+                    <Icon name="mapPin" size={14} /> {l.pickupArea}
+                  </div>
+                  <div className="food-qty-row">
+                    <strong>{l.availableQty} {l.unit}</strong> available
+                    <span className="muted"> (of {l.quantity})</span>
+                  </div>
+                  <div className="food-allergen">
+                    <Icon name="info" size={13} />
+                    Allergens: {l.allergenStatus === 'DECLARED' ? l.allergens.join(', ') : l.allergenStatus.replaceAll('_', ' ')}
+                  </div>
+                  <div className="food-foot">
+                    <span className="food-countdown"><Icon name="clock" size={14} /> {formatCountdown(l.expiryAt, nowMs)}</span>
+                    <div className="food-actions">
+                      <Link className="fb-btn fb-btn-outline fb-btn-sm" to={`/listings/${l.id}`}>Details</Link>
+                      <button
+                        className="fb-btn fb-btn-primary fb-btn-sm"
+                        disabled={!isApproved || l.availableQty <= 0}
+                        onClick={() => handleQuickReserve(l)}
+                      >
+                        Reserve
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state section-gap">
+            <span className="empty-icon"><Icon name="search" size={24} /></span>
+            <div className="empty-title">No matching surplus food listings</div>
+            <p className="empty-text">Try clearing or broadening your filters — new surplus is listed throughout the day.</p>
+          </div>
+        )}
+
+        {/* Reservation History & Pickup Scheduling */}
+        <div className="section-bar">
+          <div>
+            <div className="fb-eyebrow">Coordination</div>
+            <h2 className="section-h2">Your Reservations &amp; Pickup Scheduling</h2>
           </div>
         </div>
-      )}
+        <div className="stack">
+          {reservations.map((r) => (
+            <article key={r.id} className="fb-card reservation-card">
+              <div className="fb-card-body reservation-body">
+                <div className="reservation-main">
+                  <div className="reservation-head">
+                    <strong>{r.listingTitle}</strong>
+                    <StatusBadge status={r.status} />
+                  </div>
+                  <div className="reservation-meta">
+                    Donor: {r.donorOrgName} · Qty: <strong>{r.requestedQty} {r.unit}</strong>
+                    {r.pickupScheduledAt && ` · Pickup: ${new Date(r.pickupScheduledAt).toLocaleString()}`}
+                  </div>
+                </div>
+
+                <div className="reservation-actions">
+                  {r.status === 'RESERVED' && (
+                    <>
+                      <input
+                        type="datetime-local"
+                        className="fb-input compact-input"
+                        value={slotInput[r.id] || ''}
+                        onChange={(e) => setSlotInput({ ...slotInput, [r.id]: e.target.value })}
+                      />
+                      <button className="fb-btn fb-btn-primary fb-btn-sm" onClick={() => handleProposeSlot(r.id)}>
+                        Propose Slot
+                      </button>
+                    </>
+                  )}
+                  {(r.status === 'RESERVED' || r.status === 'PICKUP_CONFIRMED') && (
+                    <button className="fb-btn fb-btn-danger fb-btn-sm" onClick={() => setCancelTarget(r)}>
+                      Cancel
+                    </button>
+                  )}
+                  {r.pickupId && ['COLLECTED', 'DISPUTED', 'VERIFIED'].includes(r.status) && (
+                    <Link className="fb-btn fb-btn-accent fb-btn-sm" to={`/pickups/${r.pickupId}/verify`}>
+                      <Icon name="shield" size={14} />
+                      {r.status === 'VERIFIED' ? 'View Receipt' : 'Verify Receipt'}
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+          {reservations.length === 0 && (
+            <div className="empty-state">
+              <span className="empty-icon"><Icon name="calendar" size={24} /></span>
+              <div className="empty-title">You haven&rsquo;t reserved any surplus food yet</div>
+              <p className="empty-text">Reserve a listing above and your pickup coordination will appear here.</p>
+            </div>
+          )}
+        </div>
+
+        <NgoFeedbackForm />
+      </div>
+
+      <ConfirmDialog
+        open={Boolean(cancelTarget)}
+        title="Cancel reservation?"
+        message={`Release ${cancelTarget?.requestedQty} ${cancelTarget?.unit} of "${cancelTarget?.listingTitle}" back to available surplus?`}
+        confirmLabel="Cancel Reservation"
+        danger
+        onConfirm={handleConfirmCancel}
+        onCancel={() => setCancelTarget(null)}
+      />
     </div>
   );
 }
