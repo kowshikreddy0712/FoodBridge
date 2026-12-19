@@ -9,17 +9,35 @@ import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.server.ResponseStatusException;
 
+@Slf4j
 @RestControllerAdvice
 public class ProblemDetailControllerAdvice {
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<ProblemDetail> handleApiException(ApiException exception, HttpServletRequest request) {
+        ProblemDetail problem = base(exception.getStatus(), exception.getStatus().getReasonPhrase(),
+            exception.getMessage(), request);
+        problem.setProperty("code", exception.getCode());
+        return ResponseEntity.status(exception.getStatus()).body(problem);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ProblemDetail> handleValidation(MethodArgumentNotValidException exception,
                                                           HttpServletRequest request) {
@@ -49,6 +67,63 @@ public class ProblemDetailControllerAdvice {
         return ResponseEntity.badRequest().body(problem);
     }
 
+    @ExceptionHandler({
+        HttpMessageNotReadableException.class,
+        MissingServletRequestParameterException.class,
+        MethodArgumentTypeMismatchException.class
+    })
+    public ResponseEntity<ProblemDetail> handleBadRequest(Exception exception, HttpServletRequest request) {
+        ProblemDetail problem = base(HttpStatus.BAD_REQUEST, "Bad Request",
+            "Malformed request payload or parameter", request);
+        problem.setProperty("code", "BAD_REQUEST");
+        return ResponseEntity.badRequest().body(problem);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ProblemDetail> handleMaxUpload(MaxUploadSizeExceededException exception,
+                                                         HttpServletRequest request) {
+        ProblemDetail problem = base(HttpStatus.BAD_REQUEST, "File too large",
+            "Uploaded file exceeds maximum allowed size (5 MB)", request);
+        problem.setProperty("code", "FILE_TOO_LARGE");
+        return ResponseEntity.badRequest().body(problem);
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ProblemDetail> handleOptimisticLock(OptimisticLockingFailureException exception,
+                                                              HttpServletRequest request) {
+        ProblemDetail problem = base(HttpStatus.CONFLICT, "Conflict",
+            "Resource was modified concurrently. Please refresh and retry.", request);
+        problem.setProperty("code", "CONCURRENT_MODIFICATION");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ProblemDetail> handleDataIntegrity(DataIntegrityViolationException exception,
+                                                             HttpServletRequest request) {
+        ProblemDetail problem = base(HttpStatus.CONFLICT, "Conflict",
+            "Operation violates a uniqueness or integrity constraint", request);
+        problem.setProperty("code", "INTEGRITY_CONFLICT");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ProblemDetail> handleAuthentication(AuthenticationException exception,
+                                                              HttpServletRequest request) {
+        ProblemDetail problem = base(HttpStatus.UNAUTHORIZED, "Unauthorized",
+            "Authentication is required", request);
+        problem.setProperty("code", "UNAUTHORIZED");
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(problem);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ProblemDetail> handleAccessDenied(AccessDeniedException exception,
+                                                            HttpServletRequest request) {
+        ProblemDetail problem = base(HttpStatus.FORBIDDEN, "Forbidden",
+            "You do not have permission to perform this action", request);
+        problem.setProperty("code", "FORBIDDEN");
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(problem);
+    }
+
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ProblemDetail> handleStatus(ResponseStatusException exception,
                                                       HttpServletRequest request) {
@@ -61,6 +136,7 @@ public class ProblemDetailControllerAdvice {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ProblemDetail> handleUnexpected(Exception exception,
                                                           HttpServletRequest request) {
+        log.error("Unhandled exception on {} {}", request.getMethod(), request.getRequestURI(), exception);
         ProblemDetail problem = base(HttpStatus.INTERNAL_SERVER_ERROR, "Internal server error",
             "An unexpected error occurred", request);
         problem.setProperty("code", "INTERNAL_ERROR");

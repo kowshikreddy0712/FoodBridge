@@ -14,4 +14,6 @@ erDiagram
   PICKUPS ||--o{ VERIFICATION_SUBMISSIONS : collects
   PICKUPS ||--o{ VERIFICATION_EVIDENCE : proves
   USERS ||--o{ NOTIFICATIONS : receives
+  ORGANIZATIONS ||--o| NGO_FEEDBACK : submits
+  USERS ||--o{ NGO_FEEDBACK : authors
 ```

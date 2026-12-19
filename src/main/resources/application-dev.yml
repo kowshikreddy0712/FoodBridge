@@ -1,0 +1,7 @@
+foodbridge:
+  seed:
+    enabled: true
+  impact:
+    meals-per-unit:
+      KG: 2.5
+      PORTION: 1.0

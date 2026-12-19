@@ -1,0 +1,169 @@
+{
+  "info": {
+    "name": "FoodBridge API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "End-to-end positive and error-case requests for FoodBridge."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "adminToken", "value": "" },
+    { "key": "donorToken", "value": "" },
+    { "key": "recipientToken", "value": "" },
+    { "key": "volunteerToken", "value": "" },
+    { "key": "listingId", "value": "1" },
+    { "key": "reservationId", "value": "1" },
+    { "key": "pickupId", "value": "1" },
+    { "key": "confirmationCode", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"admin@foodbridge.local\",\"password\":\"Admin123!\"}" }
+      }
+    },
+    {
+      "name": "2. Auth - Register Donor (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"New Bistro\",\"email\":\"newbistro@example.com\",\"password\":\"Password123!\",\"role\":\"DONOR\",\"organizationName\":\"New Bistro Org\",\"serviceArea\":\"Downtown\",\"contact\":\"newbistro@example.com\"}"
+        }
+      }
+    },
+    {
+      "name": "3. Auth - Register Admin Forbidden (403)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Fake Admin\",\"email\":\"fakeadmin@example.com\",\"password\":\"Password123!\",\"role\":\"ADMIN\"}"
+        }
+      }
+    },
+    {
+      "name": "4. Admin - Approve Organization",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/organizations/2/verification",
+        "body": { "mode": "raw", "raw": "{\"verificationStatus\":\"APPROVED\",\"notes\":\"Verified\"}" }
+      }
+    },
+    {
+      "name": "5. Donor - Create Listing (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{donorToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/listings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Hot Pasta Trays\",\"category\":\"Prepared Meals\",\"quantity\":15,\"unit\":\"PORTION\",\"preparedAt\":\"2026-12-17T14:00:00Z\",\"expiryAt\":\"2026-12-18T14:00:00Z\",\"storageNotes\":\"Keep above 60C\",\"allergenStatus\":\"DECLARED\",\"allergens\":[\"Gluten\"],\"pickupArea\":\"Downtown\",\"pickupAddress\":\"42 Market St\",\"attestationAccepted\":true,\"publish\":true}"
+        }
+      }
+    },
+    {
+      "name": "6. Recipient - Search Available Listings",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{recipientToken}}" }],
+        "url": "{{baseUrl}}/api/listings?status=AVAILABLE&page=0&size=10"
+      }
+    },
+    {
+      "name": "7. Recipient - Reserve Quantity (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{recipientToken}}" },
+          { "key": "Idempotency-Key", "value": "postman-res-1" }
+        ],
+        "url": "{{baseUrl}}/api/listings/{{listingId}}/reservations",
+        "body": { "mode": "raw", "raw": "{\"requestedQty\":5}" }
+      }
+    },
+    {
+      "name": "8. Recipient - Over-Reservation Conflict (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{recipientToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/listings/{{listingId}}/reservations",
+        "body": { "mode": "raw", "raw": "{\"requestedQty\":9999}" }
+      }
+    },
+    {
+      "name": "9. Recipient - Propose Pickup Slot",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{recipientToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservationId}}/pickup-slot",
+        "body": { "mode": "raw", "raw": "{\"scheduledAt\":\"2026-12-18T10:00:00Z\",\"action\":\"PROPOSE\"}" }
+      }
+    },
+    {
+      "name": "10. Donor - Confirm Pickup Slot",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{donorToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservationId}}/pickup-slot",
+        "body": { "mode": "raw", "raw": "{\"action\":\"CONFIRM\"}" }
+      }
+    },
+    {
+      "name": "11. Volunteer - Confirm Collection",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{volunteerToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/pickups/{{pickupId}}/confirm-collection",
+        "body": { "mode": "raw", "raw": "{\"notes\":\"Collected cleanly\"}" }
+      }
+    },
+    {
+      "name": "12. Donor - Verify Handover",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{donorToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/pickups/{{pickupId}}/verify",
+        "body": { "mode": "raw", "raw": "{\"confirmedQty\":5,\"confirmationCode\":\"{{confirmationCode}}\"}" }
+      }
+    },
+    {
+      "name": "13. Impact Report (JSON & CSV)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{donorToken}}" }],
+        "url": "{{baseUrl}}/api/reports/impact"
+      }
+    }
+  ]
+}
