@@ -1,13 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Circle, CircleMarker, MapContainer, Popup, TileLayer, Tooltip } from 'react-leaflet';
-import { AlertCircle, CheckCircle2, MapPin, RefreshCw, Utensils, Users } from 'lucide-react';
+import { AlertCircle, CheckCircle2, MapPin, Pause, Play, RefreshCw, Utensils, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import 'leaflet/dist/leaflet.css';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { andhraPradeshDistricts } from '../data/andhraPradeshDistricts';
+import { addDemoNeed, resolveDemoNeed, simulateHungerDistricts } from '../data/demoReports';
 
 const numberFormat = new Intl.NumberFormat('en-IN');
+const demoUpdateInterval = 5000;
 
 const zoneStyles = {
   RED: { color: '#cf4436', fillColor: '#e65b4c', label: 'High unmet need' },
@@ -31,6 +33,7 @@ function DistrictZone({ district, onSelect }) {
       center={[district.latitude, district.longitude]}
       radius={radius}
       pathOptions={{
+        className: `hunger-zone hunger-zone-${district.hungerStatus.toLowerCase()}`,
         color: style.color,
         fillColor: style.fillColor,
         fillOpacity: district.hungerStatus === 'NO_DATA' ? 0.22 : 0.42,
@@ -65,6 +68,13 @@ export default function HungerMap() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [loadError, setLoadError] = useState('');
+  const [isDemo, setIsDemo] = useState(false);
+  const [simulationRunning, setSimulationRunning] = useState(true);
+  const [simulationTick, setSimulationTick] = useState(0);
+  const [pendingNeeds, setPendingNeeds] = useState({});
+  const [demoFormData, setDemoFormData] = useState({ district: '', requiredMeals: '' });
+  const [demoFormMessage, setDemoFormMessage] = useState('');
+  const [demoFormError, setDemoFormError] = useState(false);
   const [selectedDistrict, setSelectedDistrict] = useState(null);
   const [formData, setFormData] = useState({ district: '', requiredMeals: '' });
   const [submitting, setSubmitting] = useState(false);
@@ -78,13 +88,27 @@ export default function HungerMap() {
 
     try {
       const response = await api.get('/reports/hunger-map');
+      if (!response.data.some(district => district.recipientReports > 0)) {
+        const sampleDistricts = simulateHungerDistricts(0);
+        setDistricts(current => current.length ? current : sampleDistricts);
+        setIsDemo(true);
+        setSelectedDistrict(current => sampleDistricts.find(district => district.district === current?.district) || sampleDistricts.find(district => district.hungerStatus === 'RED'));
+        setLoadError('No live food-need reports yet. Running the auto-updating sample simulation.');
+        return;
+      }
+
       setDistricts(response.data);
+      setIsDemo(false);
+      setLoadError('');
       setSelectedDistrict(current => {
         if (!current) return response.data.find(district => district.hungerStatus !== 'NO_DATA') || response.data[0] || null;
         return response.data.find(district => district.district === current.district) || null;
       });
-    } catch (error) {
-      setLoadError(error.response?.data?.message || 'The Andhra Pradesh food-access map could not be loaded. Please try again.');
+    } catch {
+      setDistricts(current => current.length ? current : simulateHungerDistricts(0));
+      setIsDemo(true);
+      setSelectedDistrict(current => current || simulateHungerDistricts(0).find(district => district.hungerStatus === 'RED'));
+      setLoadError('Showing sample data because live food-access reports are unavailable.');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -94,6 +118,23 @@ export default function HungerMap() {
   useEffect(() => {
     loadDistricts();
   }, [loadDistricts]);
+
+  useEffect(() => {
+    if (!isDemo || !simulationRunning) return undefined;
+
+    const timer = window.setInterval(() => {
+      setSimulationTick(currentTick => currentTick + 1);
+    }, demoUpdateInterval);
+
+    return () => window.clearInterval(timer);
+  }, [isDemo, simulationRunning]);
+
+  useEffect(() => {
+    if (!isDemo) return;
+    const nextDistricts = simulateHungerDistricts(simulationTick, pendingNeeds);
+    setDistricts(nextDistricts);
+    setSelectedDistrict(current => nextDistricts.find(district => district.district === current?.district) || nextDistricts[0]);
+  }, [isDemo, simulationTick, pendingNeeds]);
 
   const totals = useMemo(() => districts.reduce((summary, district) => ({
     required: summary.required + district.dailyMealRequirement,
@@ -110,6 +151,10 @@ export default function HungerMap() {
     setSubmitting(true);
 
     try {
+      if (isDemo) {
+        setFormError('Live reporting is unavailable in sample mode. Start the backend to submit a real requirement.');
+        return;
+      }
       await api.post('/reports/hunger-map/requirements', {
         district: formData.district,
         requiredMeals: Number(formData.requiredMeals)
@@ -123,6 +168,35 @@ export default function HungerMap() {
     }
   };
 
+  const submitDemoNeed = (event) => {
+    event.preventDefault();
+    const requiredMeals = Number(demoFormData.requiredMeals);
+    if (!demoFormData.district || !Number.isInteger(requiredMeals) || requiredMeals < 1 || requiredMeals > 100000) {
+      setDemoFormMessage('Choose a district and enter a meal count between 1 and 100,000.');
+      setDemoFormError(true);
+      return;
+    }
+
+    const nextPendingNeeds = addDemoNeed(pendingNeeds, demoFormData.district, requiredMeals);
+    const nextDistricts = simulateHungerDistricts(simulationTick, nextPendingNeeds);
+    setDemoFormError(false);
+    setPendingNeeds(nextPendingNeeds);
+    setDistricts(nextDistricts);
+    setSelectedDistrict(nextDistricts.find(district => district.district === demoFormData.district));
+    setDemoFormMessage(`Added ${numberFormat.format(requiredMeals)} meals to ${demoFormData.district}. This need stays active until resolved.`);
+    setDemoFormData(current => ({ ...current, requiredMeals: '' }));
+  };
+
+  const resolvePendingNeed = (districtName) => {
+    const nextPendingNeeds = resolveDemoNeed(pendingNeeds, districtName);
+    const nextDistricts = simulateHungerDistricts(simulationTick, nextPendingNeeds);
+    setPendingNeeds(nextPendingNeeds);
+    setDistricts(nextDistricts);
+    setSelectedDistrict(nextDistricts.find(district => district.district === districtName));
+    setDemoFormMessage(`Resolved the sample need for ${districtName}.`);
+    setDemoFormError(false);
+  };
+
   const selectedStyle = selectedDistrict ? districtStyle(selectedDistrict.hungerStatus) : null;
 
   return (
@@ -133,16 +207,22 @@ export default function HungerMap() {
           <h1>Where need meets <em>good food.</em></h1>
           <p>Explore daily food requirements and available meal portions across Andhra Pradesh. Red areas need more support; green areas are currently covered.</p>
         </div>
-        <button type="button" className="hunger-refresh" onClick={() => loadDistricts(true)} disabled={refreshing || loading}>
-          <RefreshCw size={16} className={refreshing ? 'hunger-spinning' : ''} />
-          {refreshing ? 'Updating…' : 'Refresh map'}
-        </button>
+        <div className="hunger-page-actions">
+          {isDemo && <button type="button" className="hunger-refresh hunger-simulation-toggle" onClick={() => setSimulationRunning(running => !running)}>
+            {simulationRunning ? <Pause size={15} /> : <Play size={15} />}
+            {simulationRunning ? 'Pause live demo' : 'Resume live demo'}
+          </button>}
+          <button type="button" className="hunger-refresh" onClick={() => loadDistricts(true)} disabled={refreshing || loading}>
+            <RefreshCw size={16} className={refreshing ? 'hunger-spinning' : ''} />
+            {refreshing ? 'Updating…' : 'Refresh map'}
+          </button>
+        </div>
       </header>
 
-      {loadError && <div className="hunger-alert" role="alert"><AlertCircle size={18} />{loadError}</div>}
+      {loadError && <div className="hunger-alert" role="status"><AlertCircle size={18} />{loadError}</div>}
 
       <section className="hunger-summary" aria-label="Today's food access summary">
-        <article><span>Meals requested today</span><strong>{numberFormat.format(totals.required)}</strong><small>Across {numberFormat.format(totals.reports)} recipient reports</small></article>
+        <article><span>Meals requested today</span><strong>{numberFormat.format(totals.required)}</strong><small>Across {numberFormat.format(totals.reports)} recipient reports{isDemo ? ' · sample' : ''}</small></article>
         <article><span>Meal portions available</span><strong>{numberFormat.format(totals.available)}</strong><small>From active donor listings marked “Portion”</small></article>
         <article className={totals.unmet > 0 ? 'hunger-summary-alert' : ''}><span>Unmet meals</span><strong>{numberFormat.format(totals.unmet)}</strong><small>{numberFormat.format(totals.redZones)} high-need districts</small></article>
       </section>
@@ -152,7 +232,7 @@ export default function HungerMap() {
           <div className="hunger-map-card-header">
             <div>
               <h2>District food-access map</h2>
-              <p>Circle size grows with the reported unmet meal count. Select a district for details.</p>
+              <p>{isDemo ? `Demo updates every ${demoUpdateInterval / 1000} seconds across all districts. ` : ''}Circle size grows with the reported unmet meal count. Select a district for details.</p>
             </div>
             <label className="hunger-district-picker">
               <MapPin size={14} />
@@ -228,7 +308,46 @@ export default function HungerMap() {
             ) : <p className="hunger-detail-note">Choose a colored district on the map to see its reported needs and food availability.</p>}
           </section>
 
-          {user?.role === 'RECIPIENT' ? (
+          {isDemo ? (
+            <section className="hunger-report-card">
+              <div className="hunger-report-title"><span><Utensils size={18} /></span><div><h2>Report a sample need</h2><p>Reports add together and stay active until resolved.</p></div></div>
+              <form onSubmit={submitDemoNeed}>
+                <label htmlFor="demo-need-district">District</label>
+                <select
+                  id="demo-need-district"
+                  required
+                  value={demoFormData.district}
+                  onChange={event => setDemoFormData(current => ({ ...current, district: event.target.value }))}
+                >
+                  <option value="">Select district</option>
+                  {andhraPradeshDistricts.map(district => <option key={district} value={district}>{district}</option>)}
+                </select>
+                <label htmlFor="demo-need-meals">Meals needed today</label>
+                <input
+                  id="demo-need-meals"
+                  type="number"
+                  min="1"
+                  max="100000"
+                  step="1"
+                  required
+                  value={demoFormData.requiredMeals}
+                  onChange={event => setDemoFormData(current => ({ ...current, requiredMeals: event.target.value }))}
+                  placeholder="For example, 120"
+                />
+                {demoFormMessage && <p className={`hunger-form-message ${demoFormError ? 'hunger-form-error' : 'hunger-form-success'}`} role={demoFormError ? 'alert' : 'status'}>{demoFormError ? <AlertCircle size={15} /> : <CheckCircle2 size={15} />}{demoFormMessage}</p>}
+                <button className="hunger-submit" type="submit">Add need to map</button>
+              </form>
+              {Object.entries(pendingNeeds).length > 0 && <div className="hunger-pending-needs">
+                <h3>Unresolved sample needs</h3>
+                {Object.entries(pendingNeeds).map(([district, meals]) => (
+                  <div className="hunger-pending-need" key={district}>
+                    <span><strong>{district}</strong><small>{numberFormat.format(meals)} meals outstanding</small></span>
+                    <button type="button" onClick={() => resolvePendingNeed(district)}>Resolve</button>
+                  </div>
+                ))}
+              </div>}
+            </section>
+          ) : user?.role === 'RECIPIENT' ? (
             <section className="hunger-report-card">
               <div className="hunger-report-title"><span><Utensils size={18} /></span><div><h2>Report today’s need</h2><p>Share your organization’s meal requirement.</p></div></div>
               <form onSubmit={submitDailyNeed}>
@@ -269,7 +388,7 @@ export default function HungerMap() {
             </section>
           )}
 
-          <p className="hunger-data-note">Coverage compares today’s recipient reports with unreserved, unexpired listings measured in meal portions. Other listing units are shown as active listings but are not converted into meals.</p>
+          <p className="hunger-data-note">{isDemo ? 'Sample figures are for demonstration only and do not represent live recipient needs or donor inventory. ' : ''}Coverage compares today’s recipient reports with unreserved, unexpired listings measured in meal portions. Other listing units are shown as active listings but are not converted into meals.</p>
         </aside>
       </section>
     </div>
