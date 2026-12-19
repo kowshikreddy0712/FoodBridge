@@ -7,7 +7,6 @@ import TestimonialsSection from '../components/TestimonialsSection';
 import { useAuth } from '../context/AuthContext';
 import { FALLBACK_FOOD_IMAGE, formatCountdown, getFoodImage } from '../utils/foodMedia';
 import heroCommunity from '../assets/hero-community.jpg';
-import heroProduce from '../assets/hero-produce.jpg';
 import roleDonor from '../assets/role-donor.jpg';
 import roleKitchen from '../assets/role-kitchen.jpg';
 import roleDriver from '../assets/role-driver.jpg';
@@ -28,6 +27,36 @@ export default function LandingPage() {
   useEffect(() => {
     const timer = setInterval(() => setNowMs(Date.now()), 30000);
     return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const root = document.querySelector('.landing');
+    const targets = root?.querySelectorAll('[data-reveal]');
+
+    if (
+      !root ||
+      !targets?.length ||
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
+    }
+
+    root.classList.add('motion-ready');
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    targets.forEach((target) => observer.observe(target));
+    return () => {
+      observer.disconnect();
+      root.classList.remove('motion-ready');
+    };
   }, []);
 
   const donateLink = user?.role === 'DONOR' ? '/donor' : '/auth?mode=register&role=DONOR';
@@ -59,6 +88,27 @@ export default function LandingPage() {
       icon: 'check',
       title: 'Two-party verify',
       desc: 'Both parties confirm handover quantities with a recipient code. Only matched handovers count as impact.'
+    }
+  ];
+
+  const goals = [
+    {
+      icon: 'package',
+      index: '01',
+      title: 'Make surplus visible',
+      desc: 'Help donors share useful food early, with clear quantities, collection windows, and safety details.'
+    },
+    {
+      icon: 'mapPin',
+      index: '02',
+      title: 'Connect it to local need',
+      desc: 'Help verified kitchens find suitable food nearby, while volunteers make timely pickups easier.'
+    },
+    {
+      icon: 'check',
+      index: '03',
+      title: 'Count what reaches people',
+      desc: 'Confirm each handover with both parties, so impact reflects food received—not just food offered.'
     }
   ];
 
@@ -107,82 +157,43 @@ export default function LandingPage() {
   return (
     <div className="landing editorial-home">
       {/* Hero */}
-      <section className="hero hero-editorial">
-        <div className="fb-container hero-grid">
-          <div className="hero-copy">
+      <section className="hero hero-editorial hero-cover" aria-labelledby="home-hero-title">
+        <img
+          className="hero-cover-image"
+          src={heroCommunity}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          onError={(e) => { e.currentTarget.src = FALLBACK_FOOD_IMAGE; }}
+        />
+        <div className="fb-container hero-cover-inner">
+          <div className="hero-copy hero-cover-copy">
             <div className="hero-pill">
               <span className="live-dot" aria-hidden="true" />
-              Surplus food redistribution · live network
+              Food rescue · local impact
             </div>
-            <h1 className="hero-title">
-              Good food deserves a <span className="hero-highlight">second destination.</span>
+            <h1 className="hero-title" id="home-hero-title">
+              Good food deserves to go <span className="hero-script-word">further.</span>
             </h1>
             <p className="hero-lead">
-              FoodBridge connects restaurants, supermarkets, and caterers with verified community kitchens through expiry-aware prioritisation, atomic reservations, and two-party handover verification.
+              FoodBridge connects verified donors, community kitchens, and volunteer drivers to move surplus safely—from pickup to confirmed handover.
             </p>
             <div className="hero-actions">
               <Link className="fb-btn fb-btn-primary fb-btn-lg" to={donateLink}>
-                <Icon name="leaf" size={17} />
-                Donate food
+                Be part of it <Icon name="arrowRight" size={17} />
               </Link>
               <Link className="fb-btn fb-btn-outline fb-btn-lg" to={findLink}>
-                <Icon name="grid" size={17} />
-                Find food
+                <Icon name="grid" size={17} /> Find food
               </Link>
             </div>
-            <div className="hero-trust">
-              <span><Icon name="shield" size={15} /> Two-party verified handovers</span>
-              <span><Icon name="clock" size={15} /> Expiry-aware matching</span>
-              <span><Icon name="lock" size={15} /> Zero double-booking</span>
+            <div className="hero-cover-proof">
+              <span className="hero-proof-rule" aria-hidden="true" />
+              <span>Verified handovers · safe matches · coordinated pickups</span>
             </div>
           </div>
-
-          <div className="hero-visual">
-            <figure className="hero-photo hero-photo-main">
-              <img
-                src={heroCommunity}
-                alt="Volunteers loading boxes of fresh produce for community redistribution"
-                onError={(e) => { e.currentTarget.src = FALLBACK_FOOD_IMAGE; }}
-              />
-              <figcaption className="hero-photo-caption">Rescue in motion · produce on its way to a kitchen</figcaption>
-            </figure>
-
-            <figure className="hero-photo hero-photo-inset" aria-hidden="true">
-              <img
-                src={heroProduce}
-                alt=""
-                onError={(e) => { e.currentTarget.src = FALLBACK_FOOD_IMAGE; }}
-              />
-            </figure>
-
-            <div className="hero-live-card">
-              <span className="live-dot" aria-hidden="true" />
-              <div>
-                <div className="hero-live-title">Live rescue network</div>
-                <div className="hero-live-sub">Updated across donors, kitchens &amp; drivers</div>
-              </div>
-            </div>
-
-            <div className="hero-guarantee-card">
-              <span className="hero-guarantee-icon" aria-hidden="true">
-                <Icon name="shield" size={19} />
-              </span>
-              <div className="hero-guarantee-copy">
-                <div className="hero-guarantee-title">Zero-double-booking guarantee</div>
-                <div className="hero-guarantee-sub">Atomic quantity locks · Allergen disclosures · Confirmation codes</div>
-              </div>
-              <span className="fb-pill fb-pill-success">Live platform</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="fb-container">
-          <div className="hero-edition-line" aria-hidden="true">
-            <span>Field notes · Vol. 01</span>
-            <span>Food rescue, with receipts</span>
-            <span>SDG 2 · Zero Hunger</span>
-            <span>SDG 12 · Responsible Consumption</span>
-          </div>
+          <a className="hero-cover-scroll" href="#goals" aria-label="Scroll to FoodBridge goals">
+            <Icon name="chevronDown" size={18} />
+          </a>
         </div>
       </section>
 
@@ -222,13 +233,62 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Mission */}
+      <section className="section mission-section">
+        <div className="fb-container mission-layout">
+          <div className="mission-copy" data-reveal>
+            <div className="fb-eyebrow">The challenge</div>
+            <h2 className="mission-title">Good food and local need can be close, but still miss each other.</h2>
+            <p className="mission-description">
+              Short pickup windows, changing availability, and food-safety details make redistribution hard to coordinate. FoodBridge gives donors, kitchens, and volunteers one shared way to act.
+            </p>
+          </div>
+          <aside className="mission-goal-card" data-reveal>
+            <div className="mission-goal-kicker">
+              <span className="mission-goal-mark"><Icon name="sparkles" size={17} /></span>
+              Our goal
+            </div>
+            <h3>Make every safe, usable surplus easier to get to the people who need it.</h3>
+            <p>Build a dependable local bridge from food offered to food received, with care and accountability at every handover.</p>
+            <a className="mission-goal-link" href="#goals">
+              What guides us <Icon name="arrowRight" size={15} />
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      {/* Goals */}
+      <section id="goals" className="section section-alt goals-section">
+        <div className="fb-container">
+          <div className="goals-heading" data-reveal>
+            <div className="fb-eyebrow">What we work toward</div>
+            <h2 className="section-title">A better route from surplus to shared tables.</h2>
+            <p className="section-lead">
+              Three practical goals keep every rescue focused on people, safe food, and results we can stand behind.
+            </p>
+          </div>
+          <div className="goals-grid">
+            {goals.map((goal) => (
+              <article className="goal-card" key={goal.index} data-reveal>
+                <div className="goal-card-top">
+                  <span className="goal-index">{goal.index}</span>
+                  <span className="goal-icon"><Icon name={goal.icon} size={21} /></span>
+                </div>
+                <h3>{goal.title}</h3>
+                <p>{goal.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* How It Works */}
       <section id="how-it-works" className="section editorial-section">
         <div className="fb-container">
           <div className="editorial-split">
-            <div className="editorial-intro">
-              <div className="fb-eyebrow">Workflow</div>
-              <h2 className="section-title">How FoodBridge works</h2>
+            <div className="editorial-intro" data-reveal>
+              <div className="fb-eyebrow">Our approach</div>
+              <h2 className="section-title">A clear route from food offered to food received.</h2>
               <p className="section-lead">
                 Every surplus donation moves through an auditable lifecycle so nothing is over-promised or miscounted.
               </p>
@@ -243,7 +303,7 @@ export default function LandingPage() {
 
             <div className="steps-grid steps-editorial">
               {steps.map((item, index) => (
-                <article key={item.title} className="step-card">
+                <article key={item.title} className="step-card" data-reveal>
                   <div className="step-top">
                     <span className="step-index">0{index + 1}</span>
                     <span className="step-icon"><Icon name={item.icon} size={20} /></span>
@@ -260,10 +320,10 @@ export default function LandingPage() {
       {/* Roles */}
       <section className="section section-alt roles-section">
         <div className="fb-container">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <div className="section-head-copy">
-              <div className="fb-eyebrow">Built for every link</div>
-              <h2 className="section-title">One network, three superpowers</h2>
+              <div className="fb-eyebrow">How you can help</div>
+              <h2 className="section-title">Every role moves a rescue forward.</h2>
             </div>
             <p className="section-lead">
               Each participant gets a focused workspace that makes food rescue faster and more trustworthy.
@@ -271,7 +331,7 @@ export default function LandingPage() {
           </div>
           <div className="roles-grid roles-editorial">
             {roles.map((role) => (
-              <Link key={role.key} className="role-card role-card-photo" to={role.to}>
+              <Link key={role.key} className="role-card role-card-photo" to={role.to} data-reveal>
                 <figure className="role-media">
                   <img src={role.image} alt={role.imageAlt} loading="lazy" />
                   <span className="role-media-tag">{role.index} · {role.tag}</span>
@@ -291,7 +351,7 @@ export default function LandingPage() {
       {/* Available Food Preview */}
       <section id="available-surplus" className="section feed-section">
         <div className="fb-container">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <div className="section-head-copy">
               <div className="fb-eyebrow">Live surplus feed</div>
               <h2 className="section-title">Available food right now</h2>
@@ -364,7 +424,7 @@ export default function LandingPage() {
       {/* Impact & SDG */}
       <section id="impact-sdg" className="section section-alt impact-section">
         <div className="fb-container">
-          <div className="impact-split impact-editorial">
+          <div className="impact-split impact-editorial" data-reveal>
             <div className="impact-copy-col">
               <div className="fb-eyebrow">Measurable contribution</div>
               <h2 className="section-title">Evidence-based SDG 2 &amp; SDG 12 impact</h2>
@@ -407,7 +467,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="cta-band">
+          <div className="cta-band" data-reveal>
             <div className="cta-copy">
               <div className="fb-eyebrow">Join the next rescue</div>
               <h2>Ready to rescue good food today?</h2>
