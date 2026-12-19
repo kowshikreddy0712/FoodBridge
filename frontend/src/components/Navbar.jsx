@@ -130,18 +130,11 @@ export default function Navbar() {
   };
 
   const navItems = getNavItems(user);
-<<<<<<< HEAD
   const isLandingPage = location.pathname === '/';
 
   return (
     <>
       <header className={`site-header no-print${isLandingPage ? ' site-header-home' : ''}`}>
-=======
-
-  return (
-    <>
-      <header className="site-header no-print">
->>>>>>> fd2af2f441df21c144d383602344a7077efadf1f
         <div className="fb-container nav-inner">
         <Link className="nav-brand" to="/" aria-label="FoodBridge home">
           <span className="brand-mark" aria-hidden="true">
