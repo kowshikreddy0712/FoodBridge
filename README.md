@@ -116,7 +116,3 @@ Run backend tests:
 ```bash
 ./mvnw test
 ```
-Run frontend tests:
-```bash
-npm --prefix frontend test
-```
